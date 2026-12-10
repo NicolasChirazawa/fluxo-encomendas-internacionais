@@ -1,44 +1,48 @@
 from application.configuration.read_configuration import read_configuration_JSON
 from application.language.read_language import read_language_JSON
 
-from infra.spreadsheet.spreadsheet_template import SpreadsheetTemplateBuild
+from infra.excel.spreadsheet_template import SpreadsheetTemplateBuild
 
 CONFIGURATION_JSON = read_configuration_JSON()
 LANGUAGE_JSON      = read_language_JSON(CONFIGURATION_JSON["LOCALE"]["LANGUAGE"])
-
-class TabBoxData:
+class TabPurchaseData:
     def __init__(self):
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
             "code", 
             "figureName",
-            "boxCode",
-            "boxStatus", 
+            "purchasePlace", 
+            "purchasePaymentDate", 
+            "purchaseCurrencyPrice", 
+            "purchaseCurrencyServiceTax", 
+            "purchasePaymentMethod", 
+            "purchaseQuote", 
+            "purchasePrice"
         ]
         self.dataframe = ""
 
-class TabBoxDataBuilder:
+class TabPurchaseDataBuilder:
     def __init__(self):
-        self._tabBoxData = TabBoxData()
+        self._tabFullData = TabPurchaseData()
 
     def setType (self, type):
-        self._tabBoxData.type = type
+        self._tabFullData.type = type
         return self
 
     def setTabName (self, tabName):
-        self._tabBoxData.tabName = tabName
+        self._tabFullData.tabName = tabName
         return self
 
     def setDataframe (self, data):
-        self._tabBoxData.dataframe = (
+        self._tabFullData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
-            .order(self._tabBoxData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabBoxData.type]["COLUMNS"])
+            .order(self._tabFullData.newOrderColumns)
+            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabFullData.type]["COLUMNS"])
             .build()
         )
         return self
 
     def build(self):
-        return self._tabBoxData
+        return self._tabFullData

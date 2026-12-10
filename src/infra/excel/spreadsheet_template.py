@@ -1,12 +1,12 @@
 import pandas as pd 
 
-class SpreadsheetTemplate:
+class SpreaddsheetTemplate:
     def __init__(self):
         self.pdDataframe = None
 
 class SpreadsheetTemplateBuild:
     def __init__(self):
-        self._spreadsheat = SpreadsheetTemplate()
+        self._spreadsheat = SpreaddsheetTemplate()
 
     def setSpreadsheetTemplate (self, array):
         pdDataframe = pd.DataFrame(array)
