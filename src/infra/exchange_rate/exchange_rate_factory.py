@@ -3,6 +3,7 @@ from application.database.read_database import read_database_JSON
 
 from infra.enum.exchange_rate_method import ExchangeRateMethod
 from infra.exchange_rate.local import exchange_rate_cache
+from src.infra.helper.search_value_dict import search_value_dict_valid
 
 DATABASE_JSON      = read_database_JSON()
 CONFIGURATION_JSON = read_configuration_JSON()
@@ -10,7 +11,9 @@ CONFIGURATION_JSON = read_configuration_JSON()
 class ExchangeRateDataFactory:
     def get (origen_currency, ship_currency, date_format_exchange_rate):
 
-        ExchangeRateConfig = CONFIGURATION_JSON.get("DATABASE")
+        key = ["DATABASE"]
+        ExchangeRateConfig = search_value_dict_valid(CONFIGURATION_JSON, key)
+
         if ExchangeRateConfig != None:
             ExchangeRateConfig = ExchangeRateConfig.upper()
 
@@ -32,7 +35,9 @@ class ExchangeRateDataFactory:
     
     def set (origen_currency, ship_currency, date_format_exchange_rate, exchange_rate_value):
 
-        ExchangeRateConfig = CONFIGURATION_JSON.get("DATABASE")
+        key = ["DATABASE"]
+        ExchangeRateConfig = search_value_dict_valid(CONFIGURATION_JSON, key)
+    
         if ExchangeRateConfig != None:
             ExchangeRateConfig = ExchangeRateConfig.upper()
 

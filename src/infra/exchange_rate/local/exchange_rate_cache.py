@@ -1,6 +1,8 @@
 import os
 import json
+
 from infra.json.read_json import readJSON
+from src.infra.helper.search_value_dict import search_value_dict_valid
 
 ARCHIVE_FILE = os.path.join(os.path.abspath(""), "infra", "exchange_rate", "local", "exchange_rate_cache.json")
 
@@ -8,7 +10,9 @@ def get (origen_currency, ship_currency, date_format_exchange_rate):
     JSON_data = readJSON(ARCHIVE_FILE)
 
     currency_key = ship_currency + "_" + origen_currency
-    exchange_rate_cache = JSON_data.get(currency_key, {}).get(date_format_exchange_rate)
+
+    keys = [currency_key, date_format_exchange_rate]
+    exchange_rate_cache = search_value_dict_valid(JSON_data, keys)
 
     return exchange_rate_cache
 

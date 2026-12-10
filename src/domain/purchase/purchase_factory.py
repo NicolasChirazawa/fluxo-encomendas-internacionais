@@ -1,16 +1,23 @@
 from .purchase_class import ProductPurchaseBuild
+from src.infra.helper.search_value_dict import search_value_dict_valid
 
 class PurchaseDataFactory:
     def create(self, product_info):
 
-        has_purchase = product_info.get("COMPRA", None)
+        key = ["COMPRA"]
+        has_purchase = search_value_dict_valid(product_info, key)
+
+        print(has_purchase)
+
         if not has_purchase:
             return (
                 ProductPurchaseBuild()
                 .build()
             )
 
-        has_date_purchase = product_info["COMPRA"].get("Data_do_Pagamento", None)
+        keys = ["COMPRA", "Data_do_Pagamento"]
+        has_date_purchase = search_value_dict_valid(product_info, keys)
+
         if not has_date_purchase:
             return (
                 ProductPurchaseBuild()

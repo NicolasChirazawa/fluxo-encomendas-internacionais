@@ -1,16 +1,21 @@
 from .tax_class import ProductTaxBuild
+from src.infra.helper.search_value_dict import search_value_dict_valid
 
 class ProductTaxFactory:
     def create(self, box_info):
 
-        has_tax = box_info.get("IMPOSTO", None)
+        key = ["IMPOSTO"]
+        has_tax = search_value_dict_valid(box_info, key)
+
         if not has_tax:
             return (
                 ProductTaxBuild()
                 .build()
             )
 
-        has_date_tax = box_info["IMPOSTO"].get("Data_do_Imposto", None)
+        keys = ["IMPOSTO", "Data_do_Imposto"]
+        has_date_tax = search_value_dict_valid(box_info, keys)
+
         if not has_date_tax:
             return (
                 ProductTaxBuild()
