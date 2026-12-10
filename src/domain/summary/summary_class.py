@@ -1,5 +1,5 @@
 from domain.purchase.purchase_enum import PurchaseStatus
-from domain.boxing.box_enum import BoxStatus
+from domain.box.box_enum import BoxStatus
 from domain.ship.ship_enum import ShipStatus
 from domain.tax.tax_enum import TaxStatus
 from domain.delivery.delivery_enum import DeliveryStatus

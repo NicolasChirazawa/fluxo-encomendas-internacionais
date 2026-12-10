@@ -1,4 +1,4 @@
-from domain.Ship.Ship_class import ProductShipBuild
+from domain.ship.ship_class import ProductShipBuild
 
 class ProductShipFactory:
     def create(self, box_info):
