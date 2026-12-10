@@ -6,7 +6,7 @@ from infra.spreadsheet.spreadsheet_template import SpreadsheetTemplateBuild
 CONFIGURATION_JSON = read_configuration_JSON()
 LANGUAGE_JSON      = read_language_JSON(CONFIGURATION_JSON["LOCALE"]["LANGUAGE"])
 
-class TabSummatizedData:
+class TabSummaryData:
     def __init__(self):
         self.type = ""
         self.tabName = ""
@@ -19,9 +19,9 @@ class TabSummatizedData:
         ] 
         self.dataframe = ""
 
-class TabSummarizedDataBuild:
+class TabSummaryDataBuild:
     def __init__(self):
-        self._tabSumarizedData = TabSummatizedData()
+        self._tabSumarizedData = TabSummaryData()
 
     def setType (self, type):
         self._tabSumarizedData.type = type
