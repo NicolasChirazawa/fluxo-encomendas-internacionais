@@ -2,7 +2,6 @@
     "LOCALE": {
         "COUNTRY": "Brasil",         /* Country whose currency amounts are converted to. Allowed values: see src/infra/enum/country_currency.py */
         "LANGUAGE": "pt_br",         /* Language used in the generated spreadsheet. Allowed values: see src/infra/enum/language.py */
-        "CURRENCY": "BRL",
         "DATE": {
             "FORMAT": "dd/mm/yyyy",  /* Date components may be in any order, but must use the same separator defined in SEPARATOR below */
             "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
