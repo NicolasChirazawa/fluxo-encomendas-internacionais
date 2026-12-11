@@ -6,16 +6,11 @@ from infra.enum.compilation                    import Compilation
 
 class Spreadsheet:
     def __init__(self):
-        self.compilation   = ""
         self.fileName      = ""
         self.fileExtension = ".xlsx"
         self.path          = ""
         self.filePath      = ""
         self.tabs          = []
-
-    def setCompilation (self, compilation):
-        self.compilation = compilation
-        return self
 
     def setFileName (self, file_name):
         self.fileName = file_name
@@ -36,11 +31,11 @@ class Spreadsheet:
 
         self.filePath = file_path
 
-        print(self.filePath)
         return self
 
     def setTabs (
         self, 
+        compilation,
         array_summary_data, 
         array_product_data, 
         array_product_purchase_data, 
@@ -54,7 +49,7 @@ class Spreadsheet:
         tab_summary_data = CreateTabFactory().create(array_summary_data, "summary_data")
         self.tabs.append(tab_summary_data)
 
-        if self.compilation == Compilation.SIMPLE or self.compilation == Compilation.FULL:
+        if compilation == Compilation.SIMPLE or compilation == Compilation.FULL:
             tab_product_data          = CreateTabFactory().create(array_product_data,          "product_data" )
             tab_product_purchase_data = CreateTabFactory().create(array_product_purchase_data, "purchase_data")
             tab_product_box_data      = CreateTabFactory().create(array_product_box_data,      "box_data"     )
@@ -64,7 +59,7 @@ class Spreadsheet:
 
             self.tabs.extend([tab_product_data, tab_product_purchase_data, tab_product_box_data, tab_product_ship_data, tab_product_tax_data, tab_product_delivery_data])
 
-        if self.compilation == Compilation.COMPLETE or self.compilation == Compilation.FULL:
+        if compilation == Compilation.COMPLETE or compilation == Compilation.FULL:
             tab_full_data = CreateTabFactory().create(array_product_full_data, "full_data")
             self.tabs.append(tab_full_data)
 
