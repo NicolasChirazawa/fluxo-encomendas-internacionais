@@ -7,8 +7,6 @@ class PurchaseDataFactory:
         key = ["COMPRA"]
         has_purchase = search_value_dict_valid(product_info, key)
 
-        print(has_purchase)
-
         if not has_purchase:
             return (
                 ProductPurchaseBuild()
