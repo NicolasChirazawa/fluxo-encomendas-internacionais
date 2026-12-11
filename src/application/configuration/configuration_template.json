@@ -8,8 +8,12 @@
             "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
         }
     },
-    "SPREADSHEET": {
-        "COMPILATION": "full"        /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+    "OUTPUT": {
+        "COMPILATION": "FULL", /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+        "MODES": {
+            "SPREADSHEET": true, /* 'xlsx' archive returned on the output folder */
+            "OBSIDIAN": false    /* Obsidian folder returned on the output folder */
+        },
     },
     "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
 }

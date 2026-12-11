@@ -1,16 +1,22 @@
 from domain.delivery.delivery_class import ProductDeliveryBuild
+from src.infra.helper.search_value_dict import search_value_dict_valid
+
 
 class ProductDeliveryFactory:
     def create(self, box_info):
 
-        has_arrive = box_info.get("ENTREGA", None)
+        key = ["ENTREGA"]
+        has_arrive = search_value_dict_valid(box_info, key)
+
         if not has_arrive:
             return (
                 ProductDeliveryBuild()
                 .build()
             )
 
-        has_date_arrive = box_info["ENTREGA"].get("Data_da_Entrega", None)
+        keys = ["ENTREGA", "Data_da_Entrega"]
+        has_date_arrive = search_value_dict_valid(box_info, keys)
+
         if not has_date_arrive:
             return (
                 ProductDeliveryBuild()

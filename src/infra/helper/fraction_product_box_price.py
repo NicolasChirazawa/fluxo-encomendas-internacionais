@@ -1,9 +1,9 @@
-def fraction_product_box_price (price, amount):
+def fraction_product_box_price  (price, amount):
 
     try:
         price = float(price)
     except:
-        print("Value isnt a number")
+        print("Value isn't a number")
         raise Exception
 
     fraction_product_box_price = price / amount

@@ -1,9 +1,11 @@
 from domain.ship.ship_class import ProductShipBuild
+from src.infra.helper.search_value_dict import search_value_dict_valid
 
 class ProductShipFactory:
     def create(self, box_info):
 
-        has_shippment = box_info.get("FRETE", None)
+        key = ["FRETE"]
+        has_shippment = search_value_dict_valid(box_info, key)
 
         if not has_shippment:
             return (
@@ -11,7 +13,9 @@ class ProductShipFactory:
                 .build()
             )
 
-        has_date_shippment = box_info["FRETE"].get("Data_do_Frete", None)
+        keys = ["FRETE", "Data_do_Frete"]
+        has_date_shippment = search_value_dict_valid(box_info, keys)
+
         if not has_date_shippment:
             return (
                 ProductShipBuild()

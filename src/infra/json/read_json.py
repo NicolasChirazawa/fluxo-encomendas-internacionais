@@ -10,6 +10,6 @@ def readJSON (path):
         try:
             JSON_DATA = json.load(database_file)
         except:
-            print("File is not a formal 'json'")
+            print("File isn't a 'json'")
 
     return JSON_DATA
