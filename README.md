@@ -68,25 +68,29 @@ Existem dois arquivos que são configuráveis no projeto.
     "LOCALE": {
         "COUNTRY": "Brasil",         /* Country whose currency amounts are converted to. Allowed values: see src/infra/enum/country_currency.py */
         "LANGUAGE": "pt_br",         /* Language used in the generated spreadsheet. Allowed values: see src/infra/enum/language.py */
-        "CURRENCY": "BRL",
         "DATE": {
             "FORMAT": "dd/mm/yyyy",  /* Date components may be in any order, but must use the same separator defined in SEPARATOR below */
             "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
         }
     },
-    "SPREADSHEET": {
-        "COMPILATION": "full"        /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+    "OUTPUT": {
+        "COMPILATION": "FULL", /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+        "MODES": {
+            "SPREADSHEET": true, /* 'xlsx' archive returned on the output folder */
+            "OBSIDIAN": false    /* Obsidian folder returned on the output folder */
+        },
     },
     "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
 }
 ```
 
+- **COUNTRY**: País de origem. Valores disponíveis: `src/infra/enum/country_currency.py`;
 - **LANGUAGE**: A língua utilizada no Excel. Valores disponíveis em: `src/infra/enum/language.py`;
-- **ORIGIN_COUNTRY**: Moeda de conversão final do sistema. Valores disponíveis: `src/infra/enum/country_currency.py`;
 - **FORMAT**: Formato que as datas do projeto devem respeitar. O separador definido em `separator` deve ser o mesmo usado aqui;
 - **SEPARATOR**: Separador utilizado para dar `split()` nas datas;
-- **DATABASE**: (Opcional) Cache usado pelo sistema. Valores disponíveis em: `src/infra/enum/exchange_rate_method.py`;
 - **COMPILATION**: Abas geradas no Excel — `simple` (abas individuais por etapa), `complete` (aba com dados de todas as etapas), `full` (ambas anteriores combinadas);
+- SPREADSHEET & OBSIDIAN: Arquivo de 'output' retornado no processamento dos dados; 
+- **DATABASE**: (Opcional) Cache usado pelo sistema. Valores disponíveis em: `src/infra/enum/exchange_rate_method.py`;
 
 <h3>database.json</h3>
 
