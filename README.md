@@ -74,15 +74,19 @@ Existem dois arquivos que são configuráveis no projeto.
             "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
         }
     },
-    "SPREADSHEET": {
-        "COMPILATION": "full"        /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+    "OUTPUT": {
+        "COMPILATION": "FULL", /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
+        "MODES": {
+            "SPREADSHEET": true, /* 'xlsx' archive returned on the output folder */
+            "OBSIDIAN": false    /* Obsidian folder returned on the output folder */
+        },
     },
     "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
 }
 ```
 
 - **LANGUAGE**: A língua utilizada no Excel. Valores disponíveis em: `src/infra/enum/language.py`;
-- **ORIGIN_COUNTRY**: Moeda de conversão final do sistema. Valores disponíveis: `src/infra/enum/country_currency.py`;
+- **COUNTRY**: Moeda de conversão final do sistema. Valores disponíveis: `src/infra/enum/country_currency.py`;
 - **FORMAT**: Formato que as datas do projeto devem respeitar. O separador definido em `separator` deve ser o mesmo usado aqui;
 - **SEPARATOR**: Separador utilizado para dar `split()` nas datas;
 - **DATABASE**: (Opcional) Cache usado pelo sistema. Valores disponíveis em: `src/infra/enum/exchange_rate_method.py`;
