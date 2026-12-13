@@ -35,8 +35,8 @@ class TabSummaryDataBuild:
         self._tabSummaryData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
-            .order(self._tabSumarizedData.newOrderColumns)
-            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabSumarizedData.type]["COLUMNS"])
+            .order(self._tabSummaryData.newOrderColumns)
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabSummaryData.type]["COLUMNS"])
             .build()
         )
         return self

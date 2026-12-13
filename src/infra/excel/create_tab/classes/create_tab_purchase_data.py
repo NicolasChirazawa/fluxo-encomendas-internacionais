@@ -38,8 +38,8 @@ class TabPurchaseDataBuilder:
         self._tabPurchaseData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
-            .order(self._tabFullData.newOrderColumns)
-            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabFullData.type]["COLUMNS"])
+            .order(self._tabPurchaseData.newOrderColumns)
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabPurchaseData.type]["COLUMNS"])
             .build()
         )
         return self
