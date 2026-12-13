@@ -85,6 +85,7 @@
                     "Meio de Pagamento", 
                     "Cota da Moeda", 
                     "Preço de Compra (Convertido)",
+                    "Preço na Nota",
                     "Data Final de Envio", 
                     "País de Envio",
                     "Data de Envio",
@@ -125,6 +126,14 @@
                     "Meio de Pagamento", 
                     "Cota da Moeda", 
                     "Preço de Compra (Convertido)"
+                ]
+            },
+            "INVOICE_DATA": { 
+                "TAB_NAME": "Dados da Nota",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure", 
+                    "Preço na Nota" 
                 ]
             },
             "BOX_DATA": { 

@@ -8,6 +8,7 @@ class CompilationDataFactory:
             product_summary_data, 
             product_data, 
             product_purchase_data, 
+            product_invoice_data, 
             product_box_data,
             product_ship_data, 
             product_tax_data, 
@@ -21,6 +22,7 @@ class CompilationDataFactory:
             .setSummaryData(product_summary_data)
             .setProductData(product_data)
             .setProductPurchaseData(product_purchase_data)
+            .setProductInvoiceData(product_invoice_data)
             .setProductBoxData(product_box_data)
             .setProductShipData(product_ship_data)
             .setProductTaxData(product_tax_data)
@@ -33,6 +35,7 @@ class CompilationDataFactory:
             "product_full_data": None,
             "product_data": None,
             "product_purchase_data": None,
+            "product_invoice_data": None,
             "product_box_data": None,
             "product_ship_data": None,
             "product_tax_data": None,
@@ -47,8 +50,9 @@ class CompilationDataFactory:
 
             compilation["product_data"]          = simple_compilation["product_data"]
             compilation["product_purchase_data"] = simple_compilation["product_purchase_data"]
+            compilation["product_invoice_data"]  = simple_compilation["product_invoice_data"]
             compilation["product_box_data"]      = simple_compilation["product_box_data"]
-            compilation["product_ship_data"] = simple_compilation["product_ship_data"]
+            compilation["product_ship_data"]     = simple_compilation["product_ship_data"]
             compilation["product_tax_data"]      = simple_compilation["product_tax_data"]
             compilation["product_delivery_data"] = simple_compilation["product_delivery_data"]
 

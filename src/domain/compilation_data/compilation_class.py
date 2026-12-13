@@ -5,6 +5,7 @@ class compilationData:
         self.summaryData         = {}
         self.productData         = {}
         self.productPurchaseData = {}
+        self.productInvoiceData  = {}
         self.productBoxData      = {}
         self.productShipData     = {}
         self.productTaxData      = {}
@@ -25,6 +26,10 @@ class compilationDataBuild:
 
     def setProductPurchaseData(self, product_purchase_data):
         self._compilationData.productPurchaseData = product_purchase_data
+        return self
+
+    def setProductInvoiceData(self, product_invoice_data):
+        self._compilationData.productInvoiceData = product_invoice_data
         return self
 
     def setProductBoxData(self, product_box_data):
@@ -59,6 +64,7 @@ class compilationDataBuild:
     def createSimpleCompilation(self):
         new_product_data          = injectIdentifier(self._compilationData.productData,         self._compilationData.identifyData)
         new_product_purchase_data = injectIdentifier(self._compilationData.productPurchaseData, self._compilationData.identifyData)
+        new_product_invoice_data  = injectIdentifier(self._compilationData.productInvoiceData,  self._compilationData.identifyData)
         new_product_box_data      = injectIdentifier(self._compilationData.productBoxData,      self._compilationData.identifyData)
         new_product_ship_data     = injectIdentifier(self._compilationData.productShipData,     self._compilationData.identifyData)
         new_product_tax_data      = injectIdentifier(self._compilationData.productTaxData,      self._compilationData.identifyData)
@@ -67,6 +73,7 @@ class compilationDataBuild:
         simple_compilation = {
             "product_data":          new_product_data,
             "product_purchase_data": new_product_purchase_data,
+            "product_invoice_data":  new_product_invoice_data,
             "product_box_data":      new_product_box_data,
             "product_ship_data":     new_product_ship_data,
             "product_tax_data":      new_product_tax_data,
@@ -81,6 +88,7 @@ class compilationDataBuild:
         complete_compilation = (
             new_product_data                          | 
             self._compilationData.productPurchaseData | 
+            self._compilationData.productInvoiceData  |
             self._compilationData.productBoxData      | 
             self._compilationData.productShipData     | 
             self._compilationData.productTaxData      |

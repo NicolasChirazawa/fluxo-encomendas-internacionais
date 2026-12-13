@@ -24,18 +24,18 @@ class TabPurchaseData:
 
 class TabPurchaseDataBuilder:
     def __init__(self):
-        self._tabFullData = TabPurchaseData()
+        self._tabPurchaseData = TabPurchaseData()
 
     def setType (self, type):
-        self._tabFullData.type = type
+        self._tabPurchaseData.type = type
         return self
 
     def setTabName (self, tabName):
-        self._tabFullData.tabName = tabName
+        self._tabPurchaseData.tabName = tabName
         return self
 
     def setDataframe (self, data):
-        self._tabFullData.dataframe = (
+        self._tabPurchaseData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabFullData.newOrderColumns)
@@ -45,4 +45,4 @@ class TabPurchaseDataBuilder:
         return self
 
     def build(self):
-        return self._tabFullData
+        return self._tabPurchaseData

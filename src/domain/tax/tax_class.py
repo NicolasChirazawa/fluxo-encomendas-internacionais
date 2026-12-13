@@ -1,6 +1,7 @@
 from .tax_enum import TaxStatus
 
-from infra.helper.fraction_product_box_price import fraction_product_box_price
+from .helper.calculate_product_invoice_price_list import calculate_product_invoice_price_list
+from .helper.weighted_average_product_box_price   import weighted_average_product_box_price
 
 class ProductTax:
     def __init__(self):
@@ -23,11 +24,12 @@ class ProductTaxBuild:
         self._productTax.taxStatus = TaxStatus.COMPLETED
         return self
 
-    def setTaxPrice (self, tax_price, product_list):
-        product_amout = len(product_list)
-        new_tax_price = fraction_product_box_price(tax_price, product_amout)  
+    def setTaxPrice (self, box_info, product_code, product_list):
+        product_price                      = calculate_product_invoice_price_list([product_code], product_list)
+        product_box_sum_price              = calculate_product_invoice_price_list(box_info["PRODUTOS"], product_list)
+        weigthed_average_tax_product_value = weighted_average_product_box_price (product_price, product_box_sum_price, box_info["IMPOSTO"]["Preco_Imposto"])
 
-        self._productTax.taxPrice = new_tax_price
+        self._productTax.taxPrice = weigthed_average_tax_product_value
         return self
 
     def updateTaxStatus (self, tax_status):

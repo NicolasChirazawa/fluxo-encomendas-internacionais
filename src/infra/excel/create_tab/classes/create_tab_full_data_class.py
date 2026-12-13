@@ -24,6 +24,7 @@ class TabFullData:
             "purchasePaymentMethod", 
             "purchaseQuote", 
             "purchasePrice",
+            "invoicePrice",
             "shipDateLimit", 
             "shipCountry", 
             "shipDate", 
