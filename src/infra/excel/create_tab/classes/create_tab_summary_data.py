@@ -21,25 +21,25 @@ class TabSummaryData:
 
 class TabSummaryDataBuild:
     def __init__(self):
-        self._tabSumarizedData = TabSummaryData()
+        self._tabSummaryData = TabSummaryData()
 
     def setType (self, type):
-        self._tabSumarizedData.type = type
+        self._tabSummaryData.type = type
         return self
 
     def setTabName (self, tabName):
-        self._tabSumarizedData.tabName = tabName
+        self._tabSummaryData.tabName = tabName
         return self
 
     def setDataframe (self, data):
-        self._tabSumarizedData.dataframe = (
+        self._tabSummaryData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
-            .order(self._tabSumarizedData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabSumarizedData.type]["COLUMNS"])
+            .order(self._tabSummaryData.newOrderColumns)
+            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabSummaryData.type]["COLUMNS"])
             .build()
         )
         return self
 
     def build(self):
-        return self._tabSumarizedData
+        return self._tabSummaryData
