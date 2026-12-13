@@ -37,7 +37,7 @@ class TabProcuctDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabFullData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabFullData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabFullData.type]["COLUMNS"])
             .build()
         )
         return self

@@ -56,120 +56,128 @@
             "COMPLETED_STATUS_DATA": "Produto entregue no dia: "
         }
     },
-    "SPREADSHEET": {
-        "FILE_NAME": "relatorio",
-        "SUMMARY_DATA": {
-            "TAB_NAME": "Informações Base",
-            "COLUMNS": [
-                "Código",
-                "Nome da Figure", 
-                "Status", 
-                "Informações Adicionais",
-                "Valor Total (Até agora)"
-            ]
+    "OUTPUT": {
+        "SPREADSHEET": {
+            "FILE_NAME": "relatorio",
+            "SUMMARY_DATA": {
+                "TAB_NAME": "Informações Base",
+                "COLUMNS": [
+                    "Código",
+                    "Nome da Figure", 
+                    "Status", 
+                    "Informações Adicionais",
+                    "Valor Total (Até agora)"
+                ]
+            },
+            "FULL_DATA": {
+                "TAB_NAME": "Dados Completos",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure", 
+                    "Link do MFC", 
+                    "Marca", 
+                    "Linha", 
+                    "Escala",
+                    "Local de Compra", 
+                    "Data de Pagamento", 
+                    "Preço de Compra (Moeda do País)", 
+                    "Taxa de Compra (Moeda do País)", 
+                    "Meio de Pagamento", 
+                    "Cota da Moeda", 
+                    "Preço de Compra (Convertido)",
+                    "Data Final de Envio", 
+                    "País de Envio",
+                    "Data de Envio",
+                    "Preço Envio (Moeda do País)", 
+                    "Taxa Envio (Moeda do País)", 
+                    "Meio de Pagamento", 
+                    "Cota da Moeda", 
+                    "Preço de Envio (Convertido)",
+                    "Status de Envio",
+                    "Data Final de Taxa", 
+                    "Data Aplicação da Taxa", 
+                    "Preço da Taxa", 
+                    "Status da Taxa",
+                    "Data de Entrega",
+                    "Status da Entrega"
+                ]
+            },
+            "PRODUCT_DATA": {
+                "TAB_NAME": "Dados do Produto",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure", 
+                    "Link do MFC", 
+                    "Marca", 
+                    "Linha", 
+                    "Escala"
+                ]
+            },
+            "PURCHASE_DATA": { 
+                "TAB_NAME": "Dados de Compra",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure", 
+                    "Local de Compra", 
+                    "Data de Pagamento", 
+                    "Preço de Compra (Moeda do País)", 
+                    "Taxa de Compra (Moeda do País)", 
+                    "Meio de Pagamento", 
+                    "Cota da Moeda", 
+                    "Preço de Compra (Convertido)"
+                ]
+            },
+            "BOX_DATA": { 
+                "TAB_NAME": "Dados de Pacotes",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure",
+                    "Código da Caixa",
+                    "Status da Caixa"
+                ]
+            },
+            "SHIP_DATA": {
+                "TAB_NAME": "Dados do Frete",
+                "COLUMNS": [
+                    "Código", 
+                    "Nome da Figure", 
+                    "Data Final de Envio", 
+                    "País de Envio",
+                    "Data de Envio",
+                    "Preço Envio (Moeda do País)", 
+                    "Taxa Envio (Moeda do País)", 
+                    "Meio de Pagamento", 
+                    "Cota da Moeda", 
+                    "Preço de Envio (Convertido)",
+                    "Status de Envio"
+                ]
+            },
+            "TAX_DATA": {
+                "TAB_NAME": "Dados da Taxa" ,
+                "COLUMNS": [
+                    "Código",
+                    "Nome da Figure", 
+                    "Data Final de Taxa", 
+                    "Data Aplicação da Taxa", 
+                    "Preço da Taxa", 
+                    "Status da Taxa"
+                ]
+            },
+            "DELIVERY_DATA": {
+                "TAB_NAME": "Dados da Entrega",
+                "COLUMNS": [
+                    "Código",
+                    "Nome da Figure",
+                    "Data de Entrega",
+                    "Status da Entrega"
+                ]
+            }
         },
-        "FULL_DATA": {
-            "TAB_NAME": "Dados Completos",
-            "COLUMNS": [
-                "Código", 
-                "Nome da Figure", 
-                "Link do MFC", 
-                "Marca", 
-                "Linha", 
-                "Escala",
-                "Local de Compra", 
-                "Data de Pagamento", 
-                "Preço de Compra (Moeda do País)", 
-                "Taxa de Compra (Moeda do País)", 
-                "Meio de Pagamento", 
-                "Cota da Moeda", 
-                "Preço de Compra (Convertido)",
-                "Data Final de Envio", 
-                "País de Envio",
-                "Data de Envio",
-                "Preço Envio (Moeda do País)", 
-                "Taxa Envio (Moeda do País)", 
-                "Meio de Pagamento", 
-                "Cota da Moeda", 
-                "Preço de Envio (Convertido)",
-                "Status de Envio",
-                "Data Final de Taxa", 
-                "Data Aplicação da Taxa", 
-                "Preço da Taxa", 
-                "Status da Taxa",
-                "Data de Entrega",
-                "Status da Entrega"
-            ]
-        },
-        "PRODUCT_DATA": {
-            "TAB_NAME": "Dados do Produto",
-            "COLUMNS": [
-                "Código", 
-                "Nome da Figure", 
-                "Link do MFC", 
-                "Marca", 
-                "Linha", 
-                "Escala"
-            ]
-        },
-        "PURCHASE_DATA": { 
-            "TAB_NAME": "Dados de Compra",
-            "COLUMNS": [
-                "Código", 
-                "Nome da Figure", 
-                "Local de Compra", 
-                "Data de Pagamento", 
-                "Preço de Compra (Moeda do País)", 
-                "Taxa de Compra (Moeda do País)", 
-                "Meio de Pagamento", 
-                "Cota da Moeda", 
-                "Preço de Compra (Convertido)"
-            ]
-        },
-        "BOX_DATA": { 
-            "TAB_NAME": "Dados de Pacotes",
-            "COLUMNS": [
-                "Código", 
-                "Nome da Figure",
-                "Código da Caixa",
-                "Status da Caixa"
-            ]
-        },
-        "SHIP_DATA": {
-            "TAB_NAME": "Dados do Frete",
-            "COLUMNS": [
-                "Código", 
-                "Nome da Figure", 
-                "Data Final de Envio", 
-                "País de Envio",
-                "Data de Envio",
-                "Preço Envio (Moeda do País)", 
-                "Taxa Envio (Moeda do País)", 
-                "Meio de Pagamento", 
-                "Cota da Moeda", 
-                "Preço de Envio (Convertido)",
-                "Status de Envio"
-            ]
-        },
-        "TAX_DATA": {
-            "TAB_NAME": "Dados da Taxa" ,
-            "COLUMNS": [
-                "Código",
-                "Nome da Figure", 
-                "Data Final de Taxa", 
-                "Data Aplicação da Taxa", 
-                "Preço da Taxa", 
-                "Status da Taxa"
-            ]
-        },
-        "DELIVERY_DATA": {
-            "TAB_NAME": "Dados da Entrega",
-            "COLUMNS": [
-                "Código",
-                "Nome da Figure",
-                "Data de Entrega",
-                "Status da Entrega"
-            ]
+        "OBSIDIAN": {
+            "FOLDER_NAME": "dados",
+            "ARCHIVES": {
+                "BOX_TEXT": "Os seguintes itens estão presentes nessa caixa: ${itens_list}\n\nO cálculo do preço final dos"
+            }
         }
     }
 }
