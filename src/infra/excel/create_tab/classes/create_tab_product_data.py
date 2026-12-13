@@ -22,25 +22,25 @@ class TabProductData:
 
 class TabProcuctDataBuilder:
     def __init__(self):
-        self._tabFullData = TabProductData()
+        self._tabProductData = TabProductData()
 
     def setType (self, type):
-        self._tabFullData.type = type
+        self._tabProductData.type = type
         return self
 
     def setTabName (self, tabName):
-        self._tabFullData.tabName = tabName
+        self._tabProductData.tabName = tabName
         return self
 
     def setDataframe (self, data):
-        self._tabFullData.dataframe = (
+        self._tabProductData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
-            .order(self._tabFullData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabFullData.type]["COLUMNS"])
+            .order(self._tabProductData.newOrderColumns)
+            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabProductData.type]["COLUMNS"])
             .build()
         )
         return self
 
     def build(self):
-        return self._tabFullData
+        return self._tabProductData

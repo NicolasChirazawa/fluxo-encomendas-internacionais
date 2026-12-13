@@ -39,6 +39,7 @@ class Spreadsheet:
         array_summary_data, 
         array_product_data, 
         array_product_purchase_data, 
+        array_product_invoice_data, 
         array_product_box_data, 
         array_product_ship_data, 
         array_product_tax_data, 
@@ -52,12 +53,13 @@ class Spreadsheet:
         if compilation == Compilation.SIMPLE or compilation == Compilation.FULL:
             tab_product_data          = CreateTabFactory().create(array_product_data,          "product_data" )
             tab_product_purchase_data = CreateTabFactory().create(array_product_purchase_data, "purchase_data")
+            tab_product_invoice_data  = CreateTabFactory().create(array_product_invoice_data,  "invoice_data" )
             tab_product_box_data      = CreateTabFactory().create(array_product_box_data,      "box_data"     )
             tab_product_ship_data     = CreateTabFactory().create(array_product_ship_data,     "ship_data"    )
             tab_product_tax_data      = CreateTabFactory().create(array_product_tax_data,      "tax_data"     )
             tab_product_delivery_data = CreateTabFactory().create(array_product_delivery_data, "delivery_data")
 
-            self.tabs.extend([tab_product_data, tab_product_purchase_data, tab_product_box_data, tab_product_ship_data, tab_product_tax_data, tab_product_delivery_data])
+            self.tabs.extend([tab_product_data, tab_product_purchase_data, tab_product_invoice_data, tab_product_box_data, tab_product_ship_data, tab_product_tax_data, tab_product_delivery_data])
 
         if compilation == Compilation.COMPLETE or compilation == Compilation.FULL:
             tab_full_data = CreateTabFactory().create(array_product_full_data, "full_data")

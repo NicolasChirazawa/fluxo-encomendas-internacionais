@@ -35,7 +35,7 @@ class TabDeliveryDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabDeliveryData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabDeliveryData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabDeliveryData.type]["COLUMNS"])
             .build()
         )
         return self

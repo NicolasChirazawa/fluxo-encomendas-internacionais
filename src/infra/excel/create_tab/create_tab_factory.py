@@ -2,6 +2,7 @@ from .classes.create_tab_summary_data    import TabSummaryDataBuild
 from .classes.create_tab_full_data_class import TabFullDataBuild
 from .classes.create_tab_product_data    import TabProcuctDataBuilder
 from .classes.create_tab_purchase_data   import TabPurchaseDataBuilder
+from .classes.create_tab_invoice_data    import TabInvoiceDataBuilder
 from .classes.create_tab_box_data        import TabBoxDataBuilder
 from .classes.create_tab_ship_data       import TabShipDataBuilder
 from .classes.create_tab_tax_data        import TabTaxDataBuilder
@@ -20,6 +21,7 @@ class Tab(Enum):
     FULL_DATA     = LANGUAGE_JSON["SPREADSHEET"]["FULL_DATA"]    ["TAB_NAME"]
     PRODUCT_DATA  = LANGUAGE_JSON["SPREADSHEET"]["PRODUCT_DATA"] ["TAB_NAME"]
     PURCHASE_DATA = LANGUAGE_JSON["SPREADSHEET"]["PURCHASE_DATA"]["TAB_NAME"]
+    INVOICE_DATA  = LANGUAGE_JSON["SPREADSHEET"]["INVOICE_DATA"] ["TAB_NAME"]
     BOX_DATA      = LANGUAGE_JSON["SPREADSHEET"]["BOX_DATA"]     ["TAB_NAME"]
     SHIP_DATA     = LANGUAGE_JSON["SPREADSHEET"]["SHIP_DATA"]    ["TAB_NAME"]
     TAX_DATA      = LANGUAGE_JSON["SPREADSHEET"]["TAX_DATA"]     ["TAB_NAME"]
@@ -46,6 +48,9 @@ class CreateTabFactory:
 
         elif enum_tab == Tab.PURCHASE_DATA:
             tab_data = TabPurchaseDataBuilder()
+
+        elif enum_tab == Tab.INVOICE_DATA:
+            tab_data = TabInvoiceDataBuilder()
 
         elif enum_tab == Tab.BOX_DATA:
             tab_data = TabBoxDataBuilder()

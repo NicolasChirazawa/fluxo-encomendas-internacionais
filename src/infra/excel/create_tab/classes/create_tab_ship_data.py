@@ -42,7 +42,7 @@ class TabShipDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabShipData.newOrderColumns)
-            .rename(LANGUAGE_JSON['SPREADSHEET'][self._tabShipData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabShipData.type]["COLUMNS"])
             .build()
         )
         return self
