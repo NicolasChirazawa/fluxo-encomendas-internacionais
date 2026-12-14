@@ -1,11 +1,11 @@
 {
     "STATUS": {
-        "PURCHASING": {
+        "PURCHASE": {
             "NO_DATA": "Sem informações",
             "AWAITING_PAYMENT": "Esperando pagamento",
             "COMPLETED": "Produto pago"
         },
-        "BOXING": {
+        "BOX": {
             "AWAITING_BOXING": "Item fora de caixa",
             "COMPLETED": "Item numa caixa"
         },
@@ -14,25 +14,25 @@
             "AWAITING_PAYMENT": "Esperando pagamento",
             "COMPLETED": "Envio pago"
         },
-        "TAXING": {
+        "TAX": {
             "NO_DATA": "Sem informações",
             "AWAITING_PAYMENT": "Esperando pagamento",
             "COMPLETED": "Imposto pago"
         },
-        "DELIVERING": {
+        "DELIVERY": {
             "NO_DATA": "Sem informações",
             "AWAITING_DELIVERY": "Esperando a entrega",
             "COMPLETED": "Entrega realizada"
         }
     },
     "SUMMARY": {
-        "PURCHASING": {
+        "PURCHASE": {
             "NO_DATA_STATUS": "Sem informações de compra",
             "NO_DATA_STATUS_DATA": "Produto sem cadastro na aba de compra",
             "AWAITING_PAYMENT_STATUS": "Esperando pagamento do produto",
             "AWAITING_PAYMENT_STATUS_DATA": "O produto ainda não foi pago"
         },
-        "BOXING": {
+        "BOX": {
             "AWAITING_BOXING_STATUS": "Item não cadastrado em nenhuma caixa",
             "AWAITING_BOXING_STATUS_DATA": "O produto ainda não está presente em nenhuma caixa"
         },
@@ -42,13 +42,13 @@
             "AWAITING_PAYMENT_STATUS": "Esperando pagamento do envio",
             "AWAITING_PAYMENT_STATUS_DATA": "Data limite de envio: "
         },
-        "TAXING": {
+        "TAX": {
             "NO_DATA_STATUS": "Sem informações de imposto",
             "NO_DATA_STATUS_DATA": "Produto sem cadastro na aba de imposto",
             "AWAITING_PAYMENT_STATUS": "Esperando pagamento do imposto",
             "AWAITING_PAYMENT_STATUS_DATA": "Data limite de imposto: "
         },
-        "DELIVERING": {
+        "DELIVERY": {
             "NO_DATA_STATUS": "Sem informações de entrega",
             "NO_DATA_STATUS_DATA": "Produto sem cadastro na aba de entrega",
             "AWAITING_DELIVERY_STATUS": "Esperando entrega",
@@ -185,7 +185,11 @@
         "OBSIDIAN": {
             "FOLDER_NAME": "dados",
             "ARCHIVES": {
-                "BOX_TEXT": "Os seguintes itens estão presentes nessa caixa: ${itens_list}\n\nO cálculo do preço final dos"
+                "ITEM_TEXT": "",
+                "PURCHASE_TEXT": "",
+                "BOX_TEXT": "Os seguintes itens estão presentes nessa caixa: ${itens_list}\n\nO cálculo do preço final dos",
+                "SHIP_TEXT": "",
+                "TAX_TEXT": ""
             }
         }
     }
