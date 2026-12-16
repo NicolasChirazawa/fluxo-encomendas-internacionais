@@ -8,10 +8,12 @@
         }
     },
     "OUTPUT": {
-        "COMPILATION": "FULL", /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
-        "MODES": {
-            "SPREADSHEET": true, /* 'xlsx' archive returned on the output folder */
-            "OBSIDIAN": false    /* Obsidian folder returned on the output folder */
+        "SPREADSHEET": {
+            "GENERATE": true, /* 'xlsx' archive returned on the output folder */
+            "MODE": "FULL"   /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/mode.py */
+        },
+        "OBSIDIAN": {
+            "GENERATE": true
         },
     },
     "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
