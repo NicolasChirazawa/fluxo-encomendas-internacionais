@@ -14,18 +14,17 @@ class ExchangeRateDataFactory:
         key = ["DATABASE"]
         ExchangeRateConfig = search_value_dict_valid(CONFIGURATION_JSON, key)
 
-        if ExchangeRateConfig != None:
-            ExchangeRateConfig = ExchangeRateConfig.upper()
-
-
-        if ExchangeRateConfig == ExchangeRateMethod.LOCAL.name:
-            return exchange_rate_cache.get(origen_currency, ship_currency, date_format_exchange_rate)
-        
-        elif ExchangeRateConfig == ExchangeRateMethod.SQL.name:
-            ## It’s necessary to develop a SQL database solution here.
+        if ExchangeRateConfig == None:
             return None
 
-        elif ExchangeRateConfig == None:
+        ExchangeRateConfig = ExchangeRateConfig.upper()
+        ExchangeRateConfig = ExchangeRateMethod[ExchangeRateConfig]
+
+        if ExchangeRateConfig == ExchangeRateMethod.LOCAL:
+            return exchange_rate_cache.get(origen_currency, ship_currency, date_format_exchange_rate)
+        
+        elif ExchangeRateConfig == ExchangeRateMethod.SQL:
+            ## It’s necessary to develop a SQL database solution here.
             return None
 
         else:

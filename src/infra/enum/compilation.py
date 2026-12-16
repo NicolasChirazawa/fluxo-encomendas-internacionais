@@ -1,6 +1,6 @@
 from enum import Enum
 
 class Compilation (Enum):
-    SIMPLE   = True
-    COMPLETE = True
-    FULL     = True
+    SIMPLE   = "simple"
+    COMPLETE = "complete"
+    FULL     = "full"
