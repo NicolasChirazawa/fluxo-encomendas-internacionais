@@ -2,7 +2,7 @@ import pandas as pd
 from pathlib import Path
 
 from infra.excel.create_tab.create_tab_factory import CreateTabFactory
-from infra.enum.compilation                    import Compilation
+from infra.enum.mode import Mode
 
 class Spreadsheet:
     def __init__(self):
@@ -20,7 +20,7 @@ class Spreadsheet:
         output_folder = 'output'
 
         segmented_path = Path.cwd().parents[0]
-        path      = segmented_path.joinpath(output_folder)
+        path           = segmented_path.joinpath(output_folder)
         self.path      = path
 
         return self
@@ -35,7 +35,7 @@ class Spreadsheet:
 
     def setTabs (
         self, 
-        compilation,
+        mode,
         array_summary_data, 
         array_product_data, 
         array_product_purchase_data, 
@@ -50,7 +50,7 @@ class Spreadsheet:
         tab_summary_data = CreateTabFactory().create(array_summary_data, "summary_data")
         self.tabs.append(tab_summary_data)
 
-        if compilation == Compilation.SIMPLE or compilation == Compilation.FULL:
+        if mode == Mode.SIMPLE or mode == Mode.FULL:
             tab_product_data          = CreateTabFactory().create(array_product_data,          "product_data" )
             tab_product_purchase_data = CreateTabFactory().create(array_product_purchase_data, "purchase_data")
             tab_product_invoice_data  = CreateTabFactory().create(array_product_invoice_data,  "invoice_data" )
@@ -61,7 +61,7 @@ class Spreadsheet:
 
             self.tabs.extend([tab_product_data, tab_product_purchase_data, tab_product_invoice_data, tab_product_box_data, tab_product_ship_data, tab_product_tax_data, tab_product_delivery_data])
 
-        if compilation == Compilation.COMPLETE or compilation == Compilation.FULL:
+        if mode == Mode.COMPLETE or mode == Mode.FULL:
             tab_full_data = CreateTabFactory().create(array_product_full_data, "full_data")
             self.tabs.append(tab_full_data)
 

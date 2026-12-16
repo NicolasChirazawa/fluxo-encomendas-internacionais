@@ -1,6 +1,6 @@
 from enum import Enum
 
-class Compilation (Enum):
+class Mode (Enum):
     SIMPLE   = "simple"
     COMPLETE = "complete"
     FULL     = "full"

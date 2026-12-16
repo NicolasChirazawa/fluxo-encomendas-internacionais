@@ -1,5 +1,4 @@
 from domain.compilation_data.compilation_class import compilationDataBuild
-from infra.enum.compilation import Compilation
 
 class CompilationDataFactory:
 
@@ -13,8 +12,7 @@ class CompilationDataFactory:
             product_ship_data, 
             product_tax_data, 
             product_delivery_data,
-            product_identifier, 
-            compilation_key
+            product_identifier            
         ):
 
         compilation_data = (
@@ -45,19 +43,16 @@ class CompilationDataFactory:
         base_compilation = compilation_data.createBaseCompilation()
         compilation["product_summary_data"] = base_compilation["product_summary_data"]
 
-        if compilation_key == Compilation.SIMPLE or compilation_key == Compilation.FULL:
-            simple_compilation = compilation_data.createSimpleCompilation()
+        simple_compilation                   = compilation_data.createSimpleCompilation()
+        compilation["product_data"]          = simple_compilation["product_data"]
+        compilation["product_purchase_data"] = simple_compilation["product_purchase_data"]
+        compilation["product_invoice_data"]  = simple_compilation["product_invoice_data"]
+        compilation["product_box_data"]      = simple_compilation["product_box_data"]
+        compilation["product_ship_data"]     = simple_compilation["product_ship_data"]
+        compilation["product_tax_data"]      = simple_compilation["product_tax_data"]
+        compilation["product_delivery_data"] = simple_compilation["product_delivery_data"]
 
-            compilation["product_data"]          = simple_compilation["product_data"]
-            compilation["product_purchase_data"] = simple_compilation["product_purchase_data"]
-            compilation["product_invoice_data"]  = simple_compilation["product_invoice_data"]
-            compilation["product_box_data"]      = simple_compilation["product_box_data"]
-            compilation["product_ship_data"]     = simple_compilation["product_ship_data"]
-            compilation["product_tax_data"]      = simple_compilation["product_tax_data"]
-            compilation["product_delivery_data"] = simple_compilation["product_delivery_data"]
-
-        if compilation_key == Compilation.COMPLETE or compilation_key == Compilation.FULL:
-            complete_compilation = compilation_data.createCompleteCompilation()
-            compilation["product_full_data"] = complete_compilation
+        complete_compilation = compilation_data.createCompleteCompilation()
+        compilation["product_full_data"] = complete_compilation
 
         return compilation
