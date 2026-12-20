@@ -33,7 +33,7 @@ class CreateTabFactory:
         try:
             enum_tab = Tab[tab.upper()]
         except KeyError:
-            raise ValueError("Invalid enum tab value")
+            raise ValueError("Invalid 'Excel tab' value")
 
         tab_data = None
 
