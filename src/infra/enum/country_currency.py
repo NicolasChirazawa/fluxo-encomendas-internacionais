@@ -1,7 +1,8 @@
 from enum import Enum
 
 class Currency (Enum):
-    BRASIL         = "BRL"
-    JAPAO          = "JPY"
-    CHINA          = "CNY"
-    ESTADOS_UNIDOS = "USD"
+    REAL  = "BRL"
+    IENE  = "JPY"
+    YEN   = "JPY"
+    YUAN  = "CNY"
+    DOLAR = "USD"

@@ -4,7 +4,7 @@ from .purchase_enum import PurchaseStatus
 class ProductPurchase:
     def __init__(self):
         self.purchasePlace              = None
-        self.purchaseCountry            = None
+        self.purchaseCurrency           = None
         self.purchasePaymentDate        = None
         self.purchaseCurrencyPrice      = None
         self.purchaseCurrencyServiceTax = 0
@@ -17,28 +17,28 @@ class ProductPurchaseBuild:
     def __init__(self):
         self._productPurchase = ProductPurchase()
 
-    def setPurchasePlace(self, purchase_place):
+    def setPurchasePlace (self, purchase_place):
         self._productPurchase.purchasePlace = purchase_place
         return self
 
-    def setPurchaseCountry(self, purchase_country):
-        self._productPurchase.purchaseCountry = purchase_country
+    def setPurchaseCurrency (self, purchase_currency):
+        self._productPurchase.purchaseCurrency = purchase_currency
         return self
 
-    def setPurchasePaymentDate(self, purchase_payment_date):
+    def setPurchasePaymentDate (self, purchase_payment_date):
         self._productPurchase.purchasePaymentDate = purchase_payment_date
         return self
 
-    def setPurchaseCurrencyPrice(self, purchase_currency_price):
+    def setPurchaseCurrencyPrice (self, purchase_currency_price):
         self._productPurchase.purchaseCurrencyPrice = purchase_currency_price
         self._productPurchase.purchaseStatus = PurchaseStatus.AWAITING_PAYMENT
         return self
 
-    def setPurchaseCurrencyServiceTax(self, purchase_currency_service_tax):
+    def setPurchaseCurrencyServiceTax (self, purchase_currency_service_tax):
         self._productPurchase.purchaseCurrencyServiceTax = purchase_currency_service_tax
         return self
 
-    def setPurchasePaymentMethod(self, purchase_payment_method):
+    def setPurchasePaymentMethod (self, purchase_payment_method):
         self._productPurchase.purchasePaymentMethod = purchase_payment_method
         return self
 
@@ -47,7 +47,7 @@ class ProductPurchaseBuild:
             ExchangeRateBuild()
             .setDate(self._productPurchase.purchasePaymentDate)
             .setOriginCurrency()
-            .setShipCurrency(self._productPurchase.purchaseCountry)
+            .setShipCurrency(self._productPurchase.purchaseCurrency)
             .setExchangeRate()
             .build()
         )
@@ -56,7 +56,8 @@ class ProductPurchaseBuild:
         return self
 
     def setPurchasePrice(self):
-        ## Considerar aumento por método de pagamento
+        # Payment method can apply tax in the future
+        # (https://github.com/NicolasChirazawa/fluxo-encomendas-internacionais/issues/23)
 
         calculate_price = ((                            
             int(self._productPurchase.purchaseCurrencyPrice) + 
@@ -85,7 +86,7 @@ class ProductPurchaseBuild:
         elif self._productPurchase.purchaseStatus == PurchaseStatus.COMPLETED.value:
             self.validateNonEmptyValues([
                 "purchasePlace", 
-                "purchaseCountry", 
+                "purchaseCurrency", 
                 "purchasePaymentDate", 
                 "purchaseCurrencyPrice", 
                 "purchaseCurrencyServiceTax", 
