@@ -65,7 +65,8 @@ class ProductShipBuild:
         return self
 
     def setShipPrice(self):
-        ## Considerar aumento por método de pagamento
+        # Payment method can apply tax in the future
+        # (https://github.com/NicolasChirazawa/fluxo-encomendas-internacionais/issues/23)
 
         calculate_price = ((                            
             int(self._productShip.shipCurrencyPrice) + 
