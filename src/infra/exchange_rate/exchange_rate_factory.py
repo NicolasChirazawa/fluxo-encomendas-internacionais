@@ -24,7 +24,7 @@ class ExchangeRateDataFactory:
             return exchange_rate_cache.get(origen_currency, ship_currency, date_format_exchange_rate)
         
         elif ExchangeRateConfig == ExchangeRateMethod.SQL:
-            ## It’s necessary to develop a SQL database solution here.
+            # It’s necessary to develop a SQL database solution here.
             return None
 
         else:
@@ -45,7 +45,7 @@ class ExchangeRateDataFactory:
             return
         
         elif ExchangeRateConfig == ExchangeRateMethod.SQL.name:
-            ## It’s necessary to develop a SQL database solution here.
+            # It’s necessary to develop a SQL database solution here.
             return None
 
         elif ExchangeRateConfig == None:
