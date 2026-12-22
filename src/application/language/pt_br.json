@@ -57,6 +57,7 @@
         }
     },
     "OUTPUT": {
+        "FOLDER_NAME": "output",
         "SPREADSHEET": {
             "FILE_NAME": "relatorio",
             "SUMMARY_DATA": {
@@ -69,31 +70,38 @@
                     "Valor Total (Até agora)"
                 ]
             },
-            "FULL_DATA": {
+            "DATA": {
                 "TAB_NAME": "Dados Completos",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure", 
-                    "Link do MFC", 
+                    "Nome", 
+                    "Link",
                     "Marca", 
                     "Linha", 
                     "Escala",
-                    "Local de Compra", 
-                    "Data de Pagamento", 
-                    "Preço de Compra (Moeda do País)", 
-                    "Taxa de Compra (Moeda do País)", 
+                    "País da Compra",
+                    "Local da Compra",
                     "Meio de Pagamento", 
+                    "Moeda Pagamento",
+                    "Preço de Compra (Moeda Pagamento)", 
+                    "Taxa de Compra (Moeda Pagamento)", 
+                    "Data de Pagamento",
                     "Cota da Moeda", 
-                    "Preço de Compra (Convertido)",
+                    "Moeda Origem",
+                    "Preço de Compra (Moeda Origem)",
+                    "Status de Compra",
                     "Preço na Nota",
-                    "Data Final de Envio", 
+                    "Status da Caixa",
+                    "Data Final de Envio",
                     "País de Envio",
-                    "Data de Envio",
-                    "Preço Envio (Moeda do País)", 
-                    "Taxa Envio (Moeda do País)", 
                     "Meio de Pagamento", 
+                    "Moeda Pagamento",
+                    "Preço Envio (Moeda Pagamento)", 
+                    "Taxa Envio (Moeda Pagamento)", 
+                    "Data de Envio",
                     "Cota da Moeda", 
-                    "Preço de Envio (Convertido)",
+                    "Moeda Origem",
+                    "Preço de Envio (Moeda Origem)",
                     "Status de Envio",
                     "Data Final de Taxa", 
                     "Data Aplicação da Taxa", 
@@ -103,12 +111,12 @@
                     "Status da Entrega"
                 ]
             },
-            "PRODUCT_DATA": {
+            "INFO_DATA": {
                 "TAB_NAME": "Dados do Produto",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure", 
-                    "Link do MFC", 
+                    "Nome", 
+                    "Link", 
                     "Marca", 
                     "Linha", 
                     "Escala"
@@ -118,21 +126,25 @@
                 "TAB_NAME": "Dados de Compra",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure", 
-                    "Local de Compra", 
-                    "Data de Pagamento", 
-                    "Preço de Compra (Moeda do País)", 
-                    "Taxa de Compra (Moeda do País)", 
+                    "Nome", 
+                    "País da Compra",
+                    "Local da Compra",
                     "Meio de Pagamento", 
+                    "Moeda Pagamento",
+                    "Preço de Compra (Moeda Pagamento)", 
+                    "Taxa de Compra (Moeda Pagamento)", 
+                    "Data de Pagamento",
                     "Cota da Moeda", 
-                    "Preço de Compra (Convertido)"
+                    "Moeda Origem",
+                    "Preço de Compra (Moeda Origem)",
+                    "Status de Compra"
                 ]
             },
             "INVOICE_DATA": { 
                 "TAB_NAME": "Dados da Nota",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure", 
+                    "Nome", 
                     "Preço na Nota" 
                 ]
             },
@@ -140,8 +152,7 @@
                 "TAB_NAME": "Dados de Pacotes",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure",
-                    "Código da Caixa",
+                    "Nome",
                     "Status da Caixa"
                 ]
             },
@@ -149,15 +160,17 @@
                 "TAB_NAME": "Dados do Frete",
                 "COLUMNS": [
                     "Código", 
-                    "Nome da Figure", 
-                    "Data Final de Envio", 
+                    "Nome", 
+                    "Data Final de Envio",
                     "País de Envio",
-                    "Data de Envio",
-                    "Preço Envio (Moeda do País)", 
-                    "Taxa Envio (Moeda do País)", 
                     "Meio de Pagamento", 
+                    "Moeda Pagamento",
+                    "Preço Envio (Moeda Pagamento)", 
+                    "Taxa Envio (Moeda Pagamento)", 
+                    "Data de Envio",
                     "Cota da Moeda", 
-                    "Preço de Envio (Convertido)",
+                    "Moeda Origem",
+                    "Preço de Envio (Moeda Origem)",
                     "Status de Envio"
                 ]
             },
@@ -165,7 +178,7 @@
                 "TAB_NAME": "Dados da Taxa" ,
                 "COLUMNS": [
                     "Código",
-                    "Nome da Figure", 
+                    "Nome", 
                     "Data Final de Taxa", 
                     "Data Aplicação da Taxa", 
                     "Preço da Taxa", 
@@ -176,7 +189,7 @@
                 "TAB_NAME": "Dados da Entrega",
                 "COLUMNS": [
                     "Código",
-                    "Nome da Figure",
+                    "Nome",
                     "Data de Entrega",
                     "Status da Entrega"
                 ]
@@ -185,11 +198,42 @@
         "OBSIDIAN": {
             "FOLDER_NAME": "dados",
             "ARCHIVES": {
-                "ITEM_TEXT": "",
-                "PURCHASE_TEXT": "",
-                "BOX_TEXT": "Os seguintes itens estão presentes nessa caixa: ${itens_list}\n\nO cálculo do preço final dos",
-                "SHIP_TEXT": "",
-                "TAX_TEXT": ""
+                "PRODUCT_INFO": {
+                    "PREFIX": "info",
+                    "STATUS": {
+                        "COMPLETED": "A figure '${figureName}' será a referência para os seguintes cálculos ao longo do quadro."
+                    }
+                },
+                "PURCHASE": {
+                    "PREFIX": "compra",
+                    "STATUS": {
+                        "NO_DATA": "Não há informações quanto a chave de 'PURCHASE' sobre essa figure",
+                        "AWAITING_PAYMENT": "Ainda não foi realizado o pagamento dessa figure para seguir a continuação dos cálculos",
+                        "COMPLETED": "Foi realizado o pagamento de ${purchaseCurrencyPrice} no dia ${purchasePaymentDate}\n\n*Não é considerado o cálculo de impostos quanto a conversão da cotação por método de pagamento adotado"
+                    }
+                },
+                "BOX": {
+                    "PREFIX": "caixa",
+                    "STATUS": {
+                        "COMPLETED": "Os seguintes itens estão presentes nessa caixa:\n\n"
+                    }
+                },
+                "SHIP": {
+                    "PREFIX": "frete",
+                    "STATUS": {
+                        "NO_DATA": "Não há informações quanto a chave de 'SHIP' sobre essa figure",
+                        "AWAITING_PAYMENT": "Ainda não foi realizado o pagamento do frete para seguir a continuação dos cálculos",
+                        "COMPLETED": "O frete dessa figure é calculado sobre a quantidade de produtos"
+                    }
+                },
+                "TAX": {
+                    "PREFIX": "taxa",
+                    "STATUS": {
+                        "NO_DATA": "Não há informações quanto a chave de 'TAX' sobre essa figure",
+                        "AWAITING_PAYMENT": "Esperando a entrega",
+                        "COMPLETED": "Entrega realizada"
+                    }
+                }
             }
         }
     }

@@ -18,28 +18,37 @@ class ProductDeliveryBuild:
         self._productDelivery.deliveryStatus = DeliveryStatus.COMPLETED
         return self
 
-    def updateDeliveryStatus (self, delivery_status):
-        self._productDelivery.deliveryStatus = delivery_status.value
+    def updateStatus (self, delivery_status):
+        self._productDelivery.deliveryStatus = delivery_status
+        return self
+
+    def updateStatusDescription (self):
+        self._productDelivery.deliveryStatus = self._productDelivery.deliveryStatus.value
         return self
 
     def build (self):
-        self.updateDeliveryStatus(self._productDelivery.deliveryStatus)
+        self.updateStatus(self._productDelivery.deliveryStatus)
         self.validate()
+        self.updateStatusDescription()
+
         return self._productDelivery.__dict__
 
     def validate (self):
 
-        if self._productDelivery.deliveryStatus == DeliveryStatus.NO_DATA.value:
+        if self._productDelivery.deliveryStatus == DeliveryStatus.NO_DATA:
             return
-        elif self._productDelivery.deliveryStatus == DeliveryStatus.AWAITING_DELIVERY.value:
+        
+        elif self._productDelivery.deliveryStatus == DeliveryStatus.AWAITING_DELIVERY:
             return
-        elif self._productDelivery.deliveryStatus == DeliveryStatus.COMPLETED.value:
+        
+        elif self._productDelivery.deliveryStatus == DeliveryStatus.COMPLETED:
             self.validateNonEmptyValues(["deliveryDate"])
+
         else:
-            raise ValueError("Invalid status error")
+            raise ValueError("Invalid 'ProductDelivery' status error: " + self._productDelivery.deliveryStatus)
 
     def validateNonEmptyValues (self, nameProperties):
         for nameProperty in nameProperties:
             propertyValue = getattr(self._productDelivery, nameProperty)
             if not propertyValue:
-                raise ValueError(nameProperty + " cannot be an empty value")
+                raise ValueError("The property '" + nameProperty + "' cannot be an empty value on the class 'ProductDelivery'")

@@ -32,16 +32,15 @@ class ExchangeRateBuild:
 
         return self
 
-    def setOriginCurrency(self):
-        country  = CONFIGURATION_JSON["LOCALE"]["COUNTRY"]
-        country = country.upper()
-        self._exchangeRateData.originCurrency = Currency[country].value
+    def setOriginCurrency(self, origin_currency):
+        origin_currency = origin_currency.upper()
+        self._exchangeRateData.originCurrency = Currency[origin_currency].value
 
         return self
 
-    def setShipCurrency(self, country):
-        country = country.upper()
-        self._exchangeRateData.shipCurrency = Currency[country].value
+    def setShipCurrency(self, ship_currency):
+        ship_currency = ship_currency.upper()
+        self._exchangeRateData.shipCurrency = Currency[ship_currency].value
 
         return self
 

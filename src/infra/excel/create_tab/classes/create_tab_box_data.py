@@ -11,9 +11,8 @@ class TabBoxData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
-            "boxCode",
+            "boxCode", 
+            "productName",
             "boxStatus", 
         ]
         self.dataframe = ""

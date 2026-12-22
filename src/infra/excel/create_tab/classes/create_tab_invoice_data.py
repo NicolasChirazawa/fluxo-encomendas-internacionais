@@ -10,8 +10,8 @@ class TabInvoiceData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "invoicePrice"
         ]
         self.dataframe = ""

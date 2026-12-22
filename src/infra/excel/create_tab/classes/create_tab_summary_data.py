@@ -11,8 +11,8 @@ class TabSummaryData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName", 
+            "boxCode", 
+            "productName", 
             "status",
             "statusData",
             "totalValue"

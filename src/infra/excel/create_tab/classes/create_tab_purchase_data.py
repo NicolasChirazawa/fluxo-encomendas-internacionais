@@ -10,15 +10,19 @@ class TabPurchaseData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
-            "purchasePlace", 
-            "purchasePaymentDate", 
-            "purchaseCurrencyPrice", 
-            "purchaseCurrencyServiceTax", 
+            "boxCode", 
+            "productName",
+            "purchaseCountry",
+            "purchasePlace",
             "purchasePaymentMethod", 
+            "purchaseCurrency",
+            "purchaseCurrencyPrice", 
+            "purchaseCurrencyServiceTax",
+            "purchasePaymentDate", 
             "purchaseQuote", 
-            "purchasePrice"
+            "purchaseOriginCurrency",
+            "purchasePrice",
+            "purchaseStatus"
         ]
         self.dataframe = ""
 

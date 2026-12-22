@@ -11,15 +11,17 @@ class TabShipData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "shipDateLimit", 
-            "shipCountry", 
-            "shipDate", 
+            "shipCountry",
+            "shipPaymentMethod",
+            "shipCurrency",  
             "shipCurrencyPrice", 
-            "shipCurrencyServiceTax", 
-            "shipPaymentMethod", 
+            "shipCurrencyServiceTax",  
+            "shipDate",
             "shipQuote", 
+            "shipOriginCurrency",
             "shipPrice", 
             "shipStatus"
         ]

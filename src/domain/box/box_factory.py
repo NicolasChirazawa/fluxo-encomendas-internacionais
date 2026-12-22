@@ -5,11 +5,8 @@ from .box_class         import BoxBuild
 
 from .helper.search_product_box import searchProductBox
 
-DATABASE_JSON = read_database_JSON()
-boxes = DATABASE_JSON["CAIXAS"]
-
 class ProductBoxFactory:
-    def create(self, product_code):
+    def create(self, product_code, boxes):
 
         has_box = searchProductBox(product_code, boxes)
 
@@ -33,9 +30,9 @@ class ProductBoxFactory:
         )
         box_data = (
             BoxBuild()
-            .setBoxCode(box["BOX_CODE"])
-            .setBoxData(box["BOX_DATA"])
-            .setProductPriceFraction(box["BOX_DATA"]["PRODUTOS"])
+            .setBoxCode             (box["BOX_CODE"]            )
+            .setBoxData             (box["BOX_DATA"]            )
+            .setProductPriceFraction(box["BOX_DATA"]["PRODUCTS"])
             .build()
         )
 

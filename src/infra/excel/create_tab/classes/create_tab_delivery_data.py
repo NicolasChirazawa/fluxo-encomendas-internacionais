@@ -11,8 +11,8 @@ class TabDeliveryData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "deliveryDate",
             "deliveryStatus",
         ]

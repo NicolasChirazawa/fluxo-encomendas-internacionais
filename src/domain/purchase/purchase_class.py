@@ -1,9 +1,12 @@
 from infra.exchange_rate.exchange_rate_class import ExchangeRateBuild
+
 from .purchase_enum import PurchaseStatus
 
 class ProductPurchase:
     def __init__(self):
+        self.purchaseCountry            = None
         self.purchasePlace              = None
+        self.purchaseOriginCurrency     = None
         self.purchaseCurrency           = None
         self.purchasePaymentDate        = None
         self.purchaseCurrencyPrice      = None
@@ -17,8 +20,16 @@ class ProductPurchaseBuild:
     def __init__(self):
         self._productPurchase = ProductPurchase()
 
+    def setPurchaseCountry (self, purchase_country):
+        self._productPurchase.purchaseCountry = purchase_country
+        return self
+
     def setPurchasePlace (self, purchase_place):
         self._productPurchase.purchasePlace = purchase_place
+        return self
+
+    def setPurchaseOriginCurrency (self, purchase_origin_currency):
+        self._productPurchase.purchaseOriginCurrency = purchase_origin_currency
         return self
 
     def setPurchaseCurrency (self, purchase_currency):
@@ -46,7 +57,7 @@ class ProductPurchaseBuild:
         exchangeRateData = (
             ExchangeRateBuild()
             .setDate(self._productPurchase.purchasePaymentDate)
-            .setOriginCurrency()
+            .setOriginCurrency(self._productPurchase.purchaseOriginCurrency)
             .setShipCurrency(self._productPurchase.purchaseCurrency)
             .setExchangeRate()
             .build()
@@ -69,23 +80,33 @@ class ProductPurchaseBuild:
         self._productPurchase.purchaseStatus = PurchaseStatus.COMPLETED
         return self
 
-    def build(self):
-        self.updatePurchaseStatus(self._productPurchase.purchaseStatus)
-        self.validate()
-        return self._productPurchase.__dict__
-
-    def updatePurchaseStatus (self, purchaseStatus):
-        self._productPurchase.purchaseStatus = purchaseStatus.value
+    def updateStatus (self, purchaseStatus):
+        self._productPurchase.purchaseStatus = purchaseStatus
         return self
 
+    def updateStatusDescription (self):
+        self._productPurchase.purchaseStatus = self._productPurchase.purchaseStatus.value
+        return self
+
+    def build(self):
+        self.updateStatus(self._productPurchase.purchaseStatus)
+        self.validate()
+        self.updateStatusDescription()
+
+        return self._productPurchase.__dict__
+
     def validate (self):
-        if self._productPurchase.purchaseStatus == PurchaseStatus.NO_DATA.value:
+        if self._productPurchase.purchaseStatus == PurchaseStatus.NO_DATA:
             return
-        elif self._productPurchase.purchaseStatus == PurchaseStatus.AWAITING_PAYMENT.value:
-            self.validateNonEmptyValues(["purchasePlace", "purchaseCountry", "purchaseCurrencyPrice"])
-        elif self._productPurchase.purchaseStatus == PurchaseStatus.COMPLETED.value:
+        
+        elif self._productPurchase.purchaseStatus == PurchaseStatus.AWAITING_PAYMENT:
+            self.validateNonEmptyValues(["purchaseCountry", "purchasePlace", "purchaseCurrencyPrice"])
+
+        elif self._productPurchase.purchaseStatus == PurchaseStatus.COMPLETED:
             self.validateNonEmptyValues([
+                "purchaseCountry",
                 "purchasePlace", 
+                "purchaseOriginCurrency",
                 "purchaseCurrency", 
                 "purchasePaymentDate", 
                 "purchaseCurrencyPrice", 
@@ -94,12 +115,13 @@ class ProductPurchaseBuild:
                 "purchaseQuote", 
                 "purchasePrice"
             ])
+
         else:
-            raise ValueError("Invalid status error")
+            raise ValueError("Invalid 'ProductPurchase' status error: " + self._productPurchase.purchaseStatus)
 
     def validateNonEmptyValues (self, nameProperties):
 
         for nameProperty in nameProperties:
             propertyValue = getattr(self._productPurchase, nameProperty)
             if not propertyValue:
-                raise ValueError(nameProperty + " cannot be an empty value")
+                raise ValueError("The property '" + nameProperty + "' cannot be an empty value on the class 'ProductPurchase'")

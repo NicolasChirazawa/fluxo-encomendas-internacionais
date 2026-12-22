@@ -10,28 +10,35 @@ class TabFullData:
     def __init__(self):
         self.type = ""
         self.tabName = ""
-        self.newOrderColumns = [
-            "code", 
-            "figureName", 
-            "mfcLink", 
-            "brand", 
-            "productLine", 
-            "scale",
-            "purchasePlace", 
-            "purchasePaymentDate", 
-            "purchaseCurrencyPrice", 
-            "purchaseCurrencyServiceTax", 
+        self.newOrderColumns = [            
+            "boxCode", 
+            "infoName", 
+            "infoLink", 
+            "infoBrand",
+            "infoLine", 
+            "infoScale",
+            "purchaseCountry",
+            "purchasePlace",
             "purchasePaymentMethod", 
+            "purchaseCurrency",
+            "purchaseCurrencyPrice", 
+            "purchaseCurrencyServiceTax",
+            "purchasePaymentDate", 
             "purchaseQuote", 
+            "purchaseOriginCurrency",
             "purchasePrice",
+            "purchaseStatus",
             "invoicePrice",
+            "boxStatus",
             "shipDateLimit", 
-            "shipCountry", 
-            "shipDate", 
+            "shipCountry",
+            "shipPaymentMethod",
+            "shipCurrency",  
             "shipCurrencyPrice", 
-            "shipCurrencyServiceTax", 
-            "shipPaymentMethod", 
+            "shipCurrencyServiceTax",  
+            "shipDate",
             "shipQuote", 
+            "shipOriginCurrency",
             "shipPrice", 
             "shipStatus",
             "taxDateLimit", 
@@ -39,11 +46,11 @@ class TabFullData:
             "taxPrice", 
             "taxStatus",
             "deliveryDate",
-            "deliveryStatus"
+            "deliveryStatus",
         ] 
         self.dataframe = ""
 
-class TabFullDataBuild:
+class TabDataBuild:
     def __init__(self):
         self._tabFullData = TabFullData()
 

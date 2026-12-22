@@ -6,23 +6,23 @@ from infra.excel.spreadsheet_template import SpreadsheetTemplateBuild
 CONFIGURATION_JSON = read_configuration_JSON()
 LANGUAGE_JSON      = read_language_JSON(CONFIGURATION_JSON["LOCALE"]["LANGUAGE"])
 
-class TabProductData:
+class TabInfoData:
     def __init__(self):
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName", 
-            "mfcLink", 
-            "brand",
-            "productLine", 
-            "scale"
+            "boxCode", 
+            "infoName", 
+            "infoLink", 
+            "infoBrand",
+            "infoLine", 
+            "infoScale"
         ]
         self.dataframe = ""
 
-class TabProcuctDataBuilder:
+class TabInfoDataBuilder:
     def __init__(self):
-        self._tabProductData = TabProductData()
+        self._tabProductData = TabInfoData()
 
     def setType (self, type):
         self._tabProductData.type = type
@@ -33,6 +33,7 @@ class TabProcuctDataBuilder:
         return self
 
     def setDataframe (self, data):
+
         self._tabProductData.dataframe = (
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)

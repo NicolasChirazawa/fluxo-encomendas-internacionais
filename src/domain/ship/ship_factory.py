@@ -4,7 +4,7 @@ from src.infra.helper.search_value_dict import search_value_dict_valid
 class ProductShipFactory:
     def create(self, box_info):
 
-        key = ["FRETE"]
+        key = ["SHIP"]
         has_shippment = search_value_dict_valid(box_info, key)
 
         if not has_shippment:
@@ -13,24 +13,27 @@ class ProductShipFactory:
                 .build()
             )
 
-        keys = ["FRETE", "Data_do_Frete"]
+        keys = ["SHIP", "shipmment_date"]
         has_date_shippment = search_value_dict_valid(box_info, keys)
 
         if not has_date_shippment:
             return (
                 ProductShipBuild()
-                .setShipDateLimit(box_info["FRETE"]["Data_Limite_Pagamento"])
+                .setShipCountry  (box_info["SHIP"]["shipmment_country"] )
+                .setShipDateLimit(box_info["SHIP"]["limit_payment_date"])
                 .build()
             )
 
         return (
             ProductShipBuild()
-            .setShipDateLimit(box_info["FRETE"]["Data_Limite_Pagamento"])
-            .setShipCountry(box_info["FRETE"]["Pais_Local"])
-            .setShipDate(box_info["FRETE"]["Data_do_Frete"])
-            .setShipCurrencyPrice(box_info["FRETE"]["PAGAMENTO"]["Preco"], box_info["PRODUTOS"])
-            .setShipCurrencyServiceTax(box_info["FRETE"]["PAGAMENTO"]["Taxa"], box_info["PRODUTOS"])
-            .setShipPaymentMethod(box_info["FRETE"]["PAGAMENTO"]["Metodo_Pagamento"])
+            .setShipCountry           (box_info["SHIP"]["shipmment_country"]                     )
+            .setShipDateLimit         (box_info["SHIP"]["limit_payment_date"]                    )
+            .setShipOriginCurrency    (box_info["SHIP"]["origin_currency"]                       )
+            .setShipCurrency          (box_info["SHIP"]["purchase_currency"]                     )
+            .setShipDate              (box_info["SHIP"]["shipmment_date"]                        )
+            .setShipCurrencyPrice     (box_info["SHIP"]["PAYMENT"]["price"], box_info["PRODUCTS"])
+            .setShipCurrencyServiceTax(box_info["SHIP"]["PAYMENT"]["tax"],   box_info["PRODUCTS"])
+            .setShipPaymentMethod     (box_info["SHIP"]["PAYMENT"]["payment_method"]             )
             .setShipQuote()
             .setShipPrice()
             .build()

@@ -11,8 +11,8 @@ class TabTaxData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "taxDateLimit", 
             "taxDate", 
             "taxPrice", 

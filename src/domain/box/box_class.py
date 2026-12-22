@@ -27,25 +27,41 @@ class BoxBuild:
         
         return self
 
-    def updateBoxStatus (self, box_status):
-        self._box.boxStatus = box_status.value
+    def updateStatus (self, box_status):
+        self._box.boxStatus = box_status
+        return self
+
+    def updateStatusDescription (self):
+        self._box.boxStatus = self._box.boxStatus.value
         return self
 
     def build (self):
-        self.updateBoxStatus(self._box.boxStatus)
+        self.updateStatus(self._box.boxStatus)
         self.validate()
+        self.updateStatusDescription()
+
         return self._box.__dict__
 
     def validate (self):
-        if self._box.boxStatus == BoxStatus.AWAITING_BOXING.value:
+        if self._box.boxStatus == BoxStatus.AWAITING_BOXING:
             return
-        elif self._box.boxStatus == BoxStatus.COMPLETED.value:
+        
+        elif self._box.boxStatus == BoxStatus.COMPLETED:
             self.validateNonEmptyValues(["boxCode", "boxData", "productPriceFraction"])
+            self.validateIntValue      (["productPriceFraction"]                      )
+
         else:
-            raise ValueError("Invalid status error")
+            raise ValueError("Invalid 'Box' status error: " + self._box.boxStatus)
 
     def validateNonEmptyValues (self, nameProperties):
         for nameProperty in nameProperties:
             propertyValue = getattr(self._box, nameProperty)
             if not propertyValue:
-                raise ValueError(nameProperty + " cannot be an empty value")
+                raise ValueError("The property '" + nameProperty + "' cannot be an empty value on the class 'Box'")
+
+    def validateIntValue (self, nameProperties):
+        for nameProperty in nameProperties:
+            propertyValue = getattr(self._box, nameProperty)
+
+            if type(propertyValue) != int and type(propertyValue) != float:
+                raise ValueError("The property '" + nameProperty + "' needs to be an int value, the value is: " + self._box[nameProperty])
