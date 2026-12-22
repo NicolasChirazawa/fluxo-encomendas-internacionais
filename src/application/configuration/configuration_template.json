@@ -1,7 +1,6 @@
 {
     "LOCALE": {
-        "COUNTRY": "Brasil",         /* Country whose currency amounts are converted to. Allowed values: see src/infra/enum/country_currency.py */
-        "LANGUAGE": "pt_br",         /* Language used in the generated spreadsheet. Allowed values: see src/infra/enum/language.py */
+        "LANGUAGE": "pt_br",         /* Language used for the generated output folder. Allowed values see: 'src/infra/enum/language.py' */
         "DATE": {
             "FORMAT": "dd/mm/yyyy",  /* Date components may be in any order, but must use the same separator defined in SEPARATOR below */
             "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
@@ -10,11 +9,11 @@
     "OUTPUT": {
         "SPREADSHEET": {
             "GENERATE": true, /* 'xlsx' archive returned on the output folder */
-            "MODE": "FULL"   /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/mode.py */
+            "MODE": "FULL"    /* Tabs generated in the spreadsheet. Allowed values see: 'src/infra/enum/mode.py' */
         },
         "OBSIDIAN": {
-            "GENERATE": true
-        },
+            "GENERATE": true  /* Generated markdown archives based on the data process to easier the understandment about the prices */
+        }
     },
-    "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
+    "DATABASE": "local"  /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
 }
