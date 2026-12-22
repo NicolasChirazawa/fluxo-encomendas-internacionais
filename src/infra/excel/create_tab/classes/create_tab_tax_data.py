@@ -11,8 +11,8 @@ class TabTaxData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "taxDateLimit", 
             "taxDate", 
             "taxPrice", 
@@ -37,7 +37,7 @@ class TabTaxDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabTaxData.newOrderColumns)
-            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabTaxData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabTaxData.type]["COLUMNS"])
             .build()
         )
         return self

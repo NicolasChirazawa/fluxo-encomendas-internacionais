@@ -26,34 +26,44 @@ class ProductTaxBuild:
 
     def setTaxPrice (self, box_info, product_code, product_list):
         product_price                      = calculate_product_invoice_price_list([product_code], product_list)
-        product_box_sum_price              = calculate_product_invoice_price_list(box_info["PRODUTOS"], product_list)
-        weigthed_average_tax_product_value = weighted_average_product_box_price (product_price, product_box_sum_price, box_info["IMPOSTO"]["Preco_Imposto"])
+        product_box_sum_price              = calculate_product_invoice_price_list(box_info["PRODUCTS"], product_list)
+        weigthed_average_tax_product_value = weighted_average_product_box_price (product_price, product_box_sum_price, box_info["TAX"]["tax_payment"])
 
         self._productTax.taxPrice = weigthed_average_tax_product_value
         return self
 
-    def updateTaxStatus (self, tax_status):
-        self._productTax.taxStatus = tax_status.value
+    def updateStatus (self, tax_status):
+        self._productTax.taxStatus = tax_status
+        return self
+
+    def updateStatusDescription (self):
+        self._productTax.taxStatus = self._productTax.taxStatus.value
         return self
 
     def build (self):
-        self.updateTaxStatus(self._productTax.taxStatus)
+        self.updateStatus(self._productTax.taxStatus)
         self.validate()
+        self.updateStatusDescription()
+
         return self._productTax.__dict__
 
     def validate (self):
-        if self._productTax.taxStatus == TaxStatus.NO_DATA.value:
+        if self._productTax.taxStatus == TaxStatus.NO_DATA:
             return
-        elif self._productTax.taxStatus == TaxStatus.AWAITING_PAYMENT.value:
+        
+        elif self._productTax.taxStatus == TaxStatus.AWAITING_PAYMENT:
             self.validateNonEmptyValues(["taxDateLimit"])
-        elif self._productTax.taxStatus == TaxStatus.COMPLETED.value:
+
+        elif self._productTax.taxStatus == TaxStatus.COMPLETED:
             self.validateNonEmptyValues(["taxDateLimit", "taxDate", "taxPrice"])
+
         else:
-            raise ValueError("Invalid status error")
+            raise ValueError("Invalid 'ProductTax' status error: " + self._productTax.taxStatus)
 
     def validateNonEmptyValues (self, nameProperties):
 
         for nameProperty in nameProperties:
             propertyValue = getattr(self._productTax, nameProperty)
+
             if not propertyValue:
-                raise ValueError(nameProperty + " cannot be an empty value")
+                raise ValueError("The property '" + nameProperty + "' cannot be an empty value on the class 'ProductTax'")

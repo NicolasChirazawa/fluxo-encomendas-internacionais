@@ -11,9 +11,8 @@ class TabBoxData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
-            "boxCode",
+            "boxCode", 
+            "productName",
             "boxStatus", 
         ]
         self.dataframe = ""
@@ -35,7 +34,7 @@ class TabBoxDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabBoxData.newOrderColumns)
-            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabBoxData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabBoxData.type]["COLUMNS"])
             .build()
         )
         return self

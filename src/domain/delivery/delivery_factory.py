@@ -5,7 +5,7 @@ from src.infra.helper.search_value_dict import search_value_dict_valid
 class ProductDeliveryFactory:
     def create(self, box_info):
 
-        key = ["ENTREGA"]
+        key = ["DELIVERY"]
         has_arrive = search_value_dict_valid(box_info, key)
 
         if not has_arrive:
@@ -14,7 +14,7 @@ class ProductDeliveryFactory:
                 .build()
             )
 
-        keys = ["ENTREGA", "Data_da_Entrega"]
+        keys = ["DELIVERY", "delivery_date"]
         has_date_arrive = search_value_dict_valid(box_info, keys)
 
         if not has_date_arrive:
@@ -26,6 +26,6 @@ class ProductDeliveryFactory:
 
         return (
             ProductDeliveryBuild()
-            .setDeliveryDate(box_info["ENTREGA"]["Data_da_Entrega"])
+            .setDeliveryDate(box_info["DELIVERY"]["delivery_date"])
             .build()
         )

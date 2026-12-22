@@ -1,6 +1,6 @@
 class ProductInvoice:
     def __init__(self):
-        self.invoicePrice  = None
+        self.invoicePrice = None
 
 class ProductInvoiceBuild:
     def __init__(self):
@@ -29,4 +29,4 @@ class ProductInvoiceBuild:
         try:
             propertyValue = float(propertyValue)
         except:
-            raise ValueError("Invalid value conversion error")
+            raise ValueError("The property '" + nameProperty + "' needs to be an int/float value, the value is: " + self._productInvoice[nameProperty])

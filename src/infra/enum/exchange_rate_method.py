@@ -1,5 +1,5 @@
 from enum import Enum
 
 class ExchangeRateMethod (Enum):
-    LOCAL = True
-    SQL   = True
+    LOCAL = "local"
+    SQL   = "sql"

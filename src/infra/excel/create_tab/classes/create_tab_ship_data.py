@@ -11,15 +11,17 @@ class TabShipData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "shipDateLimit", 
-            "shipCountry", 
-            "shipDate", 
+            "shipCountry",
+            "shipPaymentMethod",
+            "shipCurrency",  
             "shipCurrencyPrice", 
-            "shipCurrencyServiceTax", 
-            "shipPaymentMethod", 
+            "shipCurrencyServiceTax",  
+            "shipDate",
             "shipQuote", 
+            "shipOriginCurrency",
             "shipPrice", 
             "shipStatus"
         ]
@@ -42,7 +44,7 @@ class TabShipDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabShipData.newOrderColumns)
-            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabShipData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabShipData.type]["COLUMNS"])
             .build()
         )
         return self

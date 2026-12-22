@@ -10,15 +10,19 @@ class TabPurchaseData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
-            "purchasePlace", 
-            "purchasePaymentDate", 
-            "purchaseCurrencyPrice", 
-            "purchaseCurrencyServiceTax", 
+            "boxCode", 
+            "productName",
+            "purchaseCountry",
+            "purchasePlace",
             "purchasePaymentMethod", 
+            "purchaseCurrency",
+            "purchaseCurrencyPrice", 
+            "purchaseCurrencyServiceTax",
+            "purchasePaymentDate", 
             "purchaseQuote", 
-            "purchasePrice"
+            "purchaseOriginCurrency",
+            "purchasePrice",
+            "purchaseStatus"
         ]
         self.dataframe = ""
 
@@ -39,7 +43,7 @@ class TabPurchaseDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabPurchaseData.newOrderColumns)
-            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabPurchaseData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabPurchaseData.type]["COLUMNS"])
             .build()
         )
         return self

@@ -22,21 +22,21 @@ class ProductSummaryBuild:
 
     def setStatus(self, product_purchase_data, product_box_data, product_ship_data, product_tax_data, product_delivery_data):        
         if product_purchase_data["purchaseStatus"] == PurchaseStatus.NO_DATA.value:
-            self._productSummary.status     = LANGUAGE["PURCHASING"]["NO_DATA_STATUS"]
-            self._productSummary.statusData = LANGUAGE["PURCHASING"]["NO_DATA_STATUS_DATA"]
+            self._productSummary.status     = LANGUAGE["PURCHASE"]["NO_DATA_STATUS"]
+            self._productSummary.statusData = LANGUAGE["PURCHASE"]["NO_DATA_STATUS_DATA"]
             return self
 
         elif product_purchase_data["purchaseStatus"] == PurchaseStatus.AWAITING_PAYMENT.value:
-            self._productSummary.status     = LANGUAGE["PURCHASING"]["AWAITING_PAYMENT_STATUS"]
+            self._productSummary.status     = LANGUAGE["PURCHASE"]["AWAITING_PAYMENT_STATUS"]
             self._productSummary.statusData = (
-                LANGUAGE["PURCHASING"]["AWAITING_PAYMENT_STATUS_DATA"] + 
+                LANGUAGE["PURCHASE"]["AWAITING_PAYMENT_STATUS_DATA"] + 
                 product_ship_data["shipDateLimit"]
             )
             return self
 
         elif product_box_data["boxStatus"] == BoxStatus.AWAITING_BOXING.value:
-            self._productSummary.status     = LANGUAGE["BOXING"]["AWAITING_BOXING_STATUS"]
-            self._productSummary.statusData = LANGUAGE["BOXING"]["AWAITING_BOXING_STATUS_DATA"]
+            self._productSummary.status     = LANGUAGE["BOX"]["AWAITING_BOXING_STATUS"]
+            self._productSummary.statusData = LANGUAGE["BOX"]["AWAITING_BOXING_STATUS_DATA"]
             
             return self
         
@@ -54,31 +54,31 @@ class ProductSummaryBuild:
             return self
 
         elif product_tax_data["taxStatus"] == TaxStatus.NO_DATA.value:
-            self._productSummary.status     = LANGUAGE["TAXING"]["NO_DATA_STATUS"]
-            self._productSummary.statusData = LANGUAGE["TAXING"]["NO_DATA_STATUS_DATA"]
+            self._productSummary.status     = LANGUAGE["TAX"]["NO_DATA_STATUS"]
+            self._productSummary.statusData = LANGUAGE["TAX"]["NO_DATA_STATUS_DATA"]
             return self
         
         elif product_tax_data["taxStatus"] == TaxStatus.AWAITING_PAYMENT.value:
-            self._productSummary.status     = LANGUAGE["TAXING"]["AWAITING_PAYMENT_STATUS"]
+            self._productSummary.status     = LANGUAGE["TAX"]["AWAITING_PAYMENT_STATUS"]
             self._productSummary.statusData = (
-                LANGUAGE["TAXING"]["AWAITING_PAYMENT_STATUS_DATA"] + 
+                LANGUAGE["TAX"]["AWAITING_PAYMENT_STATUS_DATA"] + 
                 product_tax_data["taxDateLimit"]
             )
             return self
 
         elif product_delivery_data["deliveryStatus"] == DeliveryStatus.NO_DATA.value:
-            self._productSummary.status     = LANGUAGE["DELIVERING"]["NO_DATA_STATUS"]
-            self._productSummary.statusData = LANGUAGE["DELIVERING"]["NO_DATA_STATUS_DATA"]
+            self._productSummary.status     = LANGUAGE["DELIVERY"]["NO_DATA_STATUS"]
+            self._productSummary.statusData = LANGUAGE["DELIVERY"]["NO_DATA_STATUS_DATA"]
             return self
         
         elif product_delivery_data["deliveryStatus"] == DeliveryStatus.AWAITING_DELIVERY.value:
-            self._productSummary.status     = LANGUAGE["DELIVERING"]["AWAITING_DELIVERY_STATUS"]
+            self._productSummary.status     = LANGUAGE["DELIVERY"]["AWAITING_DELIVERY_STATUS"]
             return self
 
         elif product_delivery_data["deliveryStatus"] == DeliveryStatus.COMPLETED.value:
-            self._productSummary.status     = LANGUAGE["DELIVERING"]["COMPLETED_STATUS"]
+            self._productSummary.status     = LANGUAGE["DELIVERY"]["COMPLETED_STATUS"]
             self._productSummary.statusData = (
-                LANGUAGE["DELIVERING"]["COMPLETED_STATUS_DATA"] + 
+                LANGUAGE["DELIVERY"]["COMPLETED_STATUS_DATA"] + 
                 product_delivery_data["deliveryDate"]
             )
             return self

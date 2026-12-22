@@ -1,46 +1,49 @@
 {
-    "CAIXAS": {
-        "Nome_da_caixa": {
-            "PRODUTOS": ["XXX001"],
-            "FRETE": {
-                "Data_Limite_Pagamento": "DD/MM/YYYY",
-                "Pais_Local": "Pais",
-                "Data_do_Frete": "DD/MM/YYYY",
-                "PAGAMENTO": {
-                    "Metodo_Pagamento": "Metodo de pagamento",
-                    "Preco": "Valor",
-                    "Taxa": "Taxa"
+    "BOXS": {
+        "box_code": { /* Insert the box code here */
+            "PRODUCTS": ["CODE001"],
+            "SHIP": {
+                "shipmment_country":  "Country",
+                "shipmment_date":     "DD/MM/YYYY",
+                "limit_payment_date": "DD/MM/YYYY",
+                "purchase_currency":  "Currency",   /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "origin_currency":    "Currency",   /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "PAYMENT": {
+                    "payment_method": "Payment Method",
+                    "price":          "Price",
+                    "tax":            "Tax"
                 }
             },
-            "IMPOSTO": {
-                "Data_Limite_Pagamento": "DD/MM/YYYY",
-                "Data_do_Imposto": "DD/MM/YYYY",
-                "Preco_Imposto": "Valor"
-            },
-            "ENTREGA": {
-                "Data_da_Entrega": "DD/MM/YYYY"
+            "TAX": {
+                "limit_payment_date": "DD/MM/YYYY",
+                "tax_date":           "DD/MM/YYYY",
+                "tax_payment":        "Tax"
             }
         }
     },
-    "PRODUTOS": {   
-        "XXX001": {
-            "Nome_Figure": "Nome da figure",
-            "MFC_Link": "https://myfigurecollection.net/item/3054167",
-            "Marca": "Marca da figure",
-            "Linha": "Linha da Figure",
-            "Escala": "Escala da figure",
+    "PRODUCTS": {   
+        "CODE001": {
+            "name":  "Name",
+            "link":  "Link",
+            "brand": "Brand",
+            "line":  "Line",
+            "scale": "Scale",
 
-            "COMPRA": {
-                "Local_da_Compra": "Local da compra - Proxy",
-                "Pais_Local": "Pais que o item foi comprado",
-                "PAGAMENTO": {
-                    "Metodo_Pagamento": "Metodo de pagamento",
-                    "Preco": "Valor",
-                    "Taxa": "Taxa"
+            "PURCHASE": {
+                "purchase_country":  "Country",
+                "purchase_place":    "Purchase place",
+                "purchase_currency": "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "origin_currency":   "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "PAYMENT": {
+                    "payment_method": "Payment Method",
+                    "price":          "Price",
+                    "tax":            "Tax"
                 },
-                "Data_do_Pagamento": "DD/MM/YYYY"
+                "payment_date": "Payment date"
+            },
+            "INVOICE": {
+                "price": "Price"
             }
         }
     }
 }
-
