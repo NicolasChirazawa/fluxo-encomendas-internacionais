@@ -3,7 +3,7 @@ from application.database.read_database import read_database_JSON
 from .box_product_class import ProductBoxBuild
 from .box_class         import BoxBuild
 
-from .helper.search_product_box import searchProductBox
+from ..box.helper.search_product_box import searchProductBox
 
 class ProductBoxFactory:
     def create(self, product_code, boxes):

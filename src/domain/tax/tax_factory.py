@@ -17,16 +17,22 @@ class ProductTaxFactory:
         has_date_tax = search_value_dict_valid(box_info, keys)
 
         if not has_date_tax:
+            TAX_CURRENCY   = search_value_dict_valid(box_info, ["TAX", "currency"]          )
+            DATE_LIMIT     = search_value_dict_valid(box_info, ["TAX", "limit_payment_date"])
+            
             return (
                 ProductTaxBuild()
-                .setDateLimit(box_info["TAX"]["limit_payment_date"])
+                .setTaxCurrency (TAX_CURRENCY                        )
+                .setTaxDateLimit(DATE_LIMIT                          )
+                .setTaxPrice    (box_info, product_code, product_list)
                 .build()
             )
 
         return (
                 ProductTaxBuild()
-                .setDateLimit(box_info["TAX"]["limit_payment_date"])
-                .setTaxDate  (box_info["TAX"]["tax_date"])
-                .setTaxPrice (box_info, product_code, product_list)
+                .setTaxCurrency (box_info["TAX"]["currency"]          )
+                .setTaxDateLimit(box_info["TAX"]["limit_payment_date"])
+                .setTaxDate     (box_info["TAX"]["tax_date"]          )
+                .setTaxPrice    (box_info, product_code, product_list )
                 .build()
             )

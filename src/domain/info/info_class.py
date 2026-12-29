@@ -57,9 +57,9 @@ class ProductInfoBuild:
     def validateLink (self, link):
 
         propertyValue = getattr(self._productInfo, link)
-
         non_find     = -1
-        
+
+
         pre_links    = ["http://", "https://"]
         has_pre_link = False
 

@@ -10,12 +10,12 @@ class ProductDeliveryBuild:
         self._productDelivery = ProductDelivery()
 
     def setDeliveryRegister (self):
-        self._productDelivery.deliveryStatus = DeliveryStatus.AWAITING_DELIVERY
+        self.updateStatus(DeliveryStatus.AWAITING_DELIVERY)
         return self
     
     def setDeliveryDate (self, delivery_date):
         self._productDelivery.deliveryDate = delivery_date
-        self._productDelivery.deliveryStatus = DeliveryStatus.COMPLETED
+        self.updateStatus(DeliveryStatus.COMPLETED)
         return self
 
     def updateStatus (self, delivery_status):
@@ -27,7 +27,6 @@ class ProductDeliveryBuild:
         return self
 
     def build (self):
-        self.updateStatus(self._productDelivery.deliveryStatus)
         self.validate()
         self.updateStatusDescription()
 

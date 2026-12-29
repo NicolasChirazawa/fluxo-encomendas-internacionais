@@ -17,7 +17,7 @@ class BoxBuild:
     
     def setBoxData (self, box_data):
         self._box.boxData = box_data
-        self._box.boxStatus = BoxStatus.COMPLETED
+        self.updateStatus(BoxStatus.COMPLETED)
         return self
 
     def setProductPriceFraction (self, product_list):
@@ -36,7 +36,6 @@ class BoxBuild:
         return self
 
     def build (self):
-        self.updateStatus(self._box.boxStatus)
         self.validate()
         self.updateStatusDescription()
 

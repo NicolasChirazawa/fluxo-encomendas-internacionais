@@ -1,3 +1,7 @@
+from decimal import Decimal
+
+from infra.helper.add_leading_zero_to_number import add_leading_zero_to_number
+from infra.helper.format_price_number        import format_price_number
 from infra.exchange_rate.exchange_rate_class import ExchangeRateBuild
 
 from .purchase_enum import PurchaseStatus
@@ -10,7 +14,8 @@ class ProductPurchase:
         self.purchaseCurrency           = None
         self.purchasePaymentDate        = None
         self.purchaseCurrencyPrice      = None
-        self.purchaseCurrencyServiceTax = 0
+        self.purchaseCurrencyServiceTax = None
+        self.purchaseCurrencyLocalShip  = None
         self.purchasePaymentMethod      = None
         self.purchaseQuote              = None
         self.purchasePrice              = None
@@ -41,12 +46,23 @@ class ProductPurchaseBuild:
         return self
 
     def setPurchaseCurrencyPrice (self, purchase_currency_price):
-        self._productPurchase.purchaseCurrencyPrice = purchase_currency_price
-        self._productPurchase.purchaseStatus = PurchaseStatus.AWAITING_PAYMENT
+        self._productPurchase.purchaseCurrencyPrice = format_price_number(purchase_currency_price)
+        self.updateStatus(PurchaseStatus.AWAITING_PAYMENT)
+
         return self
 
     def setPurchaseCurrencyServiceTax (self, purchase_currency_service_tax):
-        self._productPurchase.purchaseCurrencyServiceTax = purchase_currency_service_tax
+        if purchase_currency_service_tax == None and self._productPurchase.purchaseStatus == PurchaseStatus.AWAITING_PAYMENT:
+            return self
+
+        self._productPurchase.purchaseCurrencyServiceTax = format_price_number(purchase_currency_service_tax)
+        return self
+
+    def setPurchaseCurrencyLocalShip (self, purchase_currency_local_ship):
+        if purchase_currency_local_ship == None and self._productPurchase.purchaseStatus == PurchaseStatus.AWAITING_PAYMENT:
+            return self
+        
+        self._productPurchase.purchaseCurrencyLocalShip = format_price_number(purchase_currency_local_ship)
         return self
 
     def setPurchasePaymentMethod (self, purchase_payment_method):
@@ -63,21 +79,23 @@ class ProductPurchaseBuild:
             .build()
         )
 
-        self._productPurchase.purchaseQuote = exchangeRateData.exchangeRate
+        self._productPurchase.purchaseQuote = add_leading_zero_to_number(exchangeRateData.exchangeRate, places=exchangeRateData.decimalPlaces)
         return self
 
     def setPurchasePrice(self):
         # Payment method can apply tax in the future
         # (https://github.com/NicolasChirazawa/fluxo-encomendas-internacionais/issues/23)
 
-        calculate_price = ((                            
-            int(self._productPurchase.purchaseCurrencyPrice) + 
-            int(self._productPurchase.purchaseCurrencyServiceTax)
+        calculate_price = ((
+                self._productPurchase.purchaseCurrencyPrice      + 
+                self._productPurchase.purchaseCurrencyServiceTax +
+                self._productPurchase.purchaseCurrencyLocalShip
             ) * self._productPurchase.purchaseQuote 
         ) 
 
-        self._productPurchase.purchasePrice = round(calculate_price, 2)
-        self._productPurchase.purchaseStatus = PurchaseStatus.COMPLETED
+        self._productPurchase.purchasePrice = format_price_number(calculate_price)
+        self.updateStatus(PurchaseStatus.COMPLETED)
+
         return self
 
     def updateStatus (self, purchaseStatus):
@@ -89,7 +107,6 @@ class ProductPurchaseBuild:
         return self
 
     def build(self):
-        self.updateStatus(self._productPurchase.purchaseStatus)
         self.validate()
         self.updateStatusDescription()
 
@@ -101,6 +118,7 @@ class ProductPurchaseBuild:
         
         elif self._productPurchase.purchaseStatus == PurchaseStatus.AWAITING_PAYMENT:
             self.validateNonEmptyValues(["purchaseCountry", "purchasePlace", "purchaseCurrencyPrice"])
+            self.validateDecimalValues (["purchaseCurrencyPrice"]                                    )
 
         elif self._productPurchase.purchaseStatus == PurchaseStatus.COMPLETED:
             self.validateNonEmptyValues([
@@ -114,10 +132,21 @@ class ProductPurchaseBuild:
                 "purchasePaymentMethod", 
                 "purchaseQuote", 
                 "purchasePrice"
-            ])
+            ]),
+            self.validateDecimalValues(["purchasePrice", "purchaseCurrencyServiceTax", "purchaseQuote", "purchaseCurrencyLocalShip"])
 
         else:
             raise ValueError("Invalid 'ProductPurchase' status error: " + self._productPurchase.purchaseStatus)
+
+    def validateDecimalValues (self, nameProperties):
+
+        for nameProperty in nameProperties:
+            propertyValue = getattr(self._productPurchase, nameProperty)
+
+        try:
+            propertyValue = Decimal(propertyValue)
+        except:
+            raise ValueError("The property '" + nameProperty + "' needs to be a decimal value, the value is: " + self._productInvoice[nameProperty])
 
     def validateNonEmptyValues (self, nameProperties):
 

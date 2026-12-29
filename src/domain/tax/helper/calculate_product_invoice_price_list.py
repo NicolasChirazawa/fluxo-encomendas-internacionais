@@ -1,4 +1,7 @@
-from infra.helper.search_value_dict import search_value_dict_valid, search_value_dict_conflict
+from decimal import Decimal
+
+from infra.helper.search_value_dict   import search_value_dict_valid, search_value_dict_conflict
+from infra.helper.format_price_number import format_price_number
 
 def calculate_product_invoice_price_list (code_list, product_list):
     sum_prices = 0
@@ -15,10 +18,10 @@ def calculate_product_invoice_price_list (code_list, product_list):
             keys = [code, "PURCHASE", "PAYMENT"]
             price_composition = search_value_dict_conflict(product_list, keys)
 
-            price = float(price_composition["price"]) + float(price_composition["tax"])
+            price = Decimal(price_composition["price"]) + Decimal(price_composition["tax"] + Decimal(price_composition["local_ship"]))
 
         try:
-            price = float(price)
+            price = format_price_number(price)
             sum_prices += price
         except:
             print("Value isn't a number")
