@@ -23,6 +23,7 @@ class TabFullData:
             "purchaseCurrency",
             "purchaseCurrencyPrice", 
             "purchaseCurrencyServiceTax",
+            "purchaseCurrencyLocalShip",
             "purchasePaymentDate", 
             "purchaseQuote", 
             "purchaseOriginCurrency",

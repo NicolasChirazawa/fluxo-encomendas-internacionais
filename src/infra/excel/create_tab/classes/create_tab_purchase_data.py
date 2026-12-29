@@ -18,6 +18,7 @@ class TabPurchaseData:
             "purchaseCurrency",
             "purchaseCurrencyPrice", 
             "purchaseCurrencyServiceTax",
+            "purchaseCurrencyLocalShip",
             "purchasePaymentDate", 
             "purchaseQuote", 
             "purchaseOriginCurrency",
