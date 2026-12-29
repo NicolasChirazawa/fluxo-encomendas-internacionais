@@ -1,9 +1,9 @@
-from domain.product.helper.identifier import injectIdentifier
+from domain.info.helper.identifier import injectIdentifier
 
 class compilationData:
     def __init__(self):
         self.summaryData         = {}
-        self.productData         = {}
+        self.productInfo         = {}
         self.productPurchaseData = {}
         self.productInvoiceData  = {}
         self.productBoxData      = {}
@@ -20,8 +20,8 @@ class compilationDataBuild:
         self._compilationData.summaryData = summary_data
         return self
 
-    def setProductData(self, product_data):
-        self._compilationData.productData = product_data
+    def setProductInfo(self, product_info):
+        self._compilationData.productInfo = product_info
         return self
 
     def setProductPurchaseData(self, product_purchase_data):
@@ -62,7 +62,7 @@ class compilationDataBuild:
         return base_compilation
 
     def createSimpleCompilation(self):
-        new_product_data          = injectIdentifier(self._compilationData.productData,         self._compilationData.identifyData)
+        new_product_info          = injectIdentifier(self._compilationData.productInfo,         self._compilationData.identifyData)
         new_product_purchase_data = injectIdentifier(self._compilationData.productPurchaseData, self._compilationData.identifyData)
         new_product_invoice_data  = injectIdentifier(self._compilationData.productInvoiceData,  self._compilationData.identifyData)
         new_product_box_data      = injectIdentifier(self._compilationData.productBoxData,      self._compilationData.identifyData)
@@ -71,7 +71,7 @@ class compilationDataBuild:
         new_product_delivery_data = injectIdentifier(self._compilationData.productDeliveryData, self._compilationData.identifyData)
 
         simple_compilation = {
-            "product_data":          new_product_data,
+            "product_info":          new_product_info,
             "product_purchase_data": new_product_purchase_data,
             "product_invoice_data":  new_product_invoice_data,
             "product_box_data":      new_product_box_data,
@@ -83,10 +83,10 @@ class compilationDataBuild:
         return simple_compilation
 
     def createCompleteCompilation(self):
-        new_product_data = injectIdentifier(self._compilationData.productData, self._compilationData.identifyData)
+        new_product_info = injectIdentifier(self._compilationData.productInfo, self._compilationData.identifyData)
         
         complete_compilation = (
-            new_product_data                          | 
+            new_product_info                          | 
             self._compilationData.productPurchaseData | 
             self._compilationData.productInvoiceData  |
             self._compilationData.productBoxData      | 

@@ -10,8 +10,8 @@ class TabInvoiceData:
         self.type = ""
         self.tabName = ""
         self.newOrderColumns = [
-            "code", 
-            "figureName",
+            "boxCode", 
+            "productName",
             "invoicePrice"
         ]
         self.dataframe = ""
@@ -33,7 +33,7 @@ class TabInvoiceDataBuilder:
             SpreadsheetTemplateBuild()
             .setSpreadsheetTemplate(data)
             .order(self._tabInvoiceData.newOrderColumns)
-            .rename(LANGUAGE_JSON["SPREADSHEET"][self._tabInvoiceData.type]["COLUMNS"])
+            .rename(LANGUAGE_JSON["OUTPUT"]["SPREADSHEET"][self._tabInvoiceData.type]["COLUMNS"])
             .build()
         )
         return self

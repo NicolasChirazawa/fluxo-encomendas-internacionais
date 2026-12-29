@@ -2,8 +2,8 @@ import copy
 
 def getIdentifierData (product_data, boxCode):
     identifier = {
-        "code": boxCode,
-        "figureName": product_data["figureName"]
+        "boxCode": boxCode,
+        "productName": product_data["infoName"]
     }
     return identifier
 

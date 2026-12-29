@@ -4,7 +4,7 @@ from src.infra.helper.search_value_dict import search_value_dict_valid
 class ProductTaxFactory:
     def create(self, box_info, product_code, product_list):
 
-        key = ["IMPOSTO"]
+        key = ["TAX"]
         has_tax = search_value_dict_valid(box_info, key)
 
         if not has_tax:
@@ -13,20 +13,26 @@ class ProductTaxFactory:
                 .build()
             )
 
-        keys = ["IMPOSTO", "Data_do_Imposto"]
+        keys = ["TAX", "tax_date"]
         has_date_tax = search_value_dict_valid(box_info, keys)
 
         if not has_date_tax:
+            TAX_CURRENCY   = search_value_dict_valid(box_info, ["TAX", "currency"]          )
+            DATE_LIMIT     = search_value_dict_valid(box_info, ["TAX", "limit_payment_date"])
+            
             return (
                 ProductTaxBuild()
-                .setDateLimit(box_info["IMPOSTO"]["Data_Limite_Pagamento"])
+                .setTaxCurrency (TAX_CURRENCY                        )
+                .setTaxDateLimit(DATE_LIMIT                          )
+                .setTaxPrice    (box_info, product_code, product_list)
                 .build()
             )
 
         return (
                 ProductTaxBuild()
-                .setDateLimit(box_info["IMPOSTO"]["Data_Limite_Pagamento"])
-                .setTaxDate(box_info["IMPOSTO"]["Data_do_Imposto"])
-                .setTaxPrice(box_info, product_code, product_list)
+                .setTaxCurrency (box_info["TAX"]["currency"]          )
+                .setTaxDateLimit(box_info["TAX"]["limit_payment_date"])
+                .setTaxDate     (box_info["TAX"]["tax_date"]          )
+                .setTaxPrice    (box_info, product_code, product_list )
                 .build()
             )

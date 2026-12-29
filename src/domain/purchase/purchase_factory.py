@@ -4,7 +4,7 @@ from src.infra.helper.search_value_dict import search_value_dict_valid
 class PurchaseDataFactory:
     def create(self, product_info):
 
-        key = ["COMPRA"]
+        key = ["PURCHASE"]
         has_purchase = search_value_dict_valid(product_info, key)
 
         if not has_purchase:
@@ -13,26 +13,37 @@ class PurchaseDataFactory:
                 .build()
             )
 
-        keys = ["COMPRA", "Data_do_Pagamento"]
+        keys = ["PURCHASE", "payment_date"]
         has_date_purchase = search_value_dict_valid(product_info, keys)
 
         if not has_date_purchase:
+            ORIGIN_CURRENCY      = search_value_dict_valid(product_info, ["PURCHASE", "origin_currency"]      )
+            PURCHASE_PAYMENT_TAX = search_value_dict_valid(product_info, ["PURCHASE", "PAYMENT", "tax"]       )
+            PURCHASE_LOCAL_SHIP  = search_value_dict_valid(product_info, ["PURCHASE", "PAYMENT", "local_ship"])
+
             return (
                 ProductPurchaseBuild()
-                .setPurchasePlace(product_info["COMPRA"]["Local_da_Compra"])
-                .setPurchaseCountry(product_info["COMPRA"]["Pais_Local"])
-                .setPurchaseCurrencyPrice(product_info["COMPRA"]["Custos"]["Preco"])
+                .setPurchaseCountry            (product_info["PURCHASE"]["purchase_country"] )
+                .setPurchasePlace              (product_info["PURCHASE"]["purchase_place"]   )
+                .setPurchaseOriginCurrency     (ORIGIN_CURRENCY                              )
+                .setPurchaseCurrency           (product_info["PURCHASE"]["purchase_currency"])
+                .setPurchaseCurrencyPrice      (product_info["PURCHASE"]["PAYMENT"]["price"] )
+                .setPurchaseCurrencyServiceTax (PURCHASE_PAYMENT_TAX                         )
+                .setPurchaseCurrencyLocalShip  (PURCHASE_LOCAL_SHIP                          )
                 .build()
             )
         
         return (
             ProductPurchaseBuild()
-                .setPurchasePlace(product_info["COMPRA"]["Local_da_Compra"])
-                .setPurchaseCountry(product_info["COMPRA"]["Pais_Local"])
-                .setPurchasePaymentDate(product_info["COMPRA"]["Data_do_Pagamento"])
-                .setPurchaseCurrencyPrice(product_info["COMPRA"]["PAGAMENTO"]["Preco"])
-                .setPurchaseCurrencyServiceTax(product_info["COMPRA"]["PAGAMENTO"]["Taxa"])
-                .setPurchasePaymentMethod(product_info["COMPRA"]["PAGAMENTO"]["Metodo_Pagamento"])
+                .setPurchaseCountry           (product_info["PURCHASE"]["purchase_country"]         )
+                .setPurchasePlace             (product_info["PURCHASE"]["purchase_place"]           )
+                .setPurchaseOriginCurrency    (product_info["PURCHASE"]["origin_currency"]          )
+                .setPurchaseCurrency          (product_info["PURCHASE"]["purchase_currency"]        )
+                .setPurchasePaymentDate       (product_info["PURCHASE"]["payment_date"]             )
+                .setPurchaseCurrencyPrice     (product_info["PURCHASE"]["PAYMENT"]["price"]         )
+                .setPurchaseCurrencyServiceTax(product_info["PURCHASE"]["PAYMENT"]["tax"]           )
+                .setPurchaseCurrencyLocalShip (product_info["PURCHASE"]["PAYMENT"]["local_ship"]    )
+                .setPurchasePaymentMethod     (product_info["PURCHASE"]["PAYMENT"]["payment_method"])
                 .setPurchaseQuote()
                 .setPurchasePrice()
                 .build()

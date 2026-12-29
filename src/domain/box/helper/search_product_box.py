@@ -3,7 +3,7 @@ def searchProductBox(product_code, boxes):
     box_code = None
 
     for code in boxes:
-        if product_code in boxes[code]["PRODUTOS"]:
+        if product_code in boxes[code]["PRODUCTS"]:
             box_data = boxes[code]
             box_code = code
             break

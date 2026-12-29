@@ -23,5 +23,5 @@ class SpreadsheetTemplateBuild:
         self._spreadsheat.pdDataframe.columns = nameColumns
         return self
 
-    def build(self):
+    def build (self):
         return self._spreadsheat.pdDataframe

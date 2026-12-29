@@ -3,3 +3,5 @@ database.json
 *.xlsx
 exchange_rate_cache.json
 configuration.json
+/output
+*.md
