@@ -15,8 +15,9 @@ class ExchangeRate:
     def __init__(self):
         self.date = ""
         self.originCurrency = ""
-        self.shipCurrency = ""
-        self.exchangeRate = ""
+        self.shipCurrency   = ""
+        self.exchangeRate   = ""
+        self.decimalPlaces = 6
 
 class ExchangeRateBuild:
     def __init__(self):

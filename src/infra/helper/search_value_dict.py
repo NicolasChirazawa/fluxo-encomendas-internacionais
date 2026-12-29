@@ -1,4 +1,7 @@
 def search_value_dict_valid (dict_full, array_keys):
+    if dict_full == None:
+        return None
+    
     dict_value = dict_full
 
     for key in array_keys:
