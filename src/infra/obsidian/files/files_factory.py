@@ -7,7 +7,8 @@ from infra.obsidian.enum.file_types import FileTypes
 from infra.helper.search_value_dict import search_value_dict_conflict
 from infra.helper.clean_name_ascii  import clean_name_ascii
 
-from .markdown_factory import MarkdownFactory
+from .markdown.markdown_factory import MarkdownFactory
+from .canvas.create_canvas      import CanvasBuilder
 
 CONFIGURATION_JSON = read_configuration_JSON()
 LANGUAGE_JSON      = read_language_JSON(CONFIGURATION_JSON["LOCALE"]["LANGUAGE"])
@@ -22,7 +23,7 @@ class ObsidianFileFactory:
             self.createBoxMarkdowns(data, path)
 
         elif file_type == FileTypes.CANVAS:
-            self.createCanvas()
+            self.createCanvas(data, path)
 
         else:
             ValueError("Invalid file type on file factory")
@@ -70,8 +71,15 @@ class ObsidianFileFactory:
         MarkdownFactory().create(box_data, folder_box_path, "box")
         return
 
-    def createCanvas(self):
+    def createCanvas(self, obsdian_dir_name, obsidian_output_path):
 
-        print("Ainda não foi implementado")
+        obsidian_dir_full_path = os.path.join(obsidian_output_path, obsdian_dir_name)
+        
+        (
+            CanvasBuilder()
+            .setPath(obsidian_dir_full_path)
+            .setTitle()
+            .setDescription(obsidian_dir_full_path, obsdian_dir_name)
+            .build()
+        )
         return
-

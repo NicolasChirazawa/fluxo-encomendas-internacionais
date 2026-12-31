@@ -204,6 +204,9 @@
         "OBSIDIAN": {
             "FOLDER_NAME": "dados",
             "ARCHIVES": {
+                "CANVAS": {
+                    "TITLE": "fluxo"
+                },
                 "INFO": {
                     "TITLE": "info",
                     "STATUS": {
