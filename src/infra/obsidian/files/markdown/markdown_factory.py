@@ -3,11 +3,11 @@ from enum import Enum
 from application.configuration.read_configuration import read_configuration_JSON
 from application.language.read_language           import read_language_JSON
 
-from .markdown.create_markdown_info     import MarkdownInfoBuilder
-from .markdown.create_markdown_purchase import MarkdownPurchaseBuilder
-from .markdown.create_markdown_box      import MarkdownBoxBuilder
-from .markdown.create_markdown_ship     import MarkdownShipBuilder
-from .markdown.create_markdown_tax      import MarkdownTaxBuilder
+from .create_markdown_info     import MarkdownInfoBuilder
+from .create_markdown_purchase import MarkdownPurchaseBuilder
+from .create_markdown_box      import MarkdownBoxBuilder
+from .create_markdown_ship     import MarkdownShipBuilder
+from .create_markdown_tax      import MarkdownTaxBuilder
 
 CONFIGURATION_JSON = read_configuration_JSON()
 LANGUAGE_JSON      = read_language_JSON(CONFIGURATION_JSON["LOCALE"]["LANGUAGE"])
