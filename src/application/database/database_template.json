@@ -15,6 +15,7 @@
                 }
             },
             "TAX": {
+                "currency":           "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
                 "limit_payment_date": "DD/MM/YYYY",
                 "tax_date":           "DD/MM/YYYY",
                 "tax_payment":        "Tax"
@@ -37,7 +38,8 @@
                 "PAYMENT": {
                     "payment_method": "Payment Method",
                     "price":          "Price",
-                    "tax":            "Tax"
+                    "tax":            "Tax",
+                    "local_ship":     "1"
                 },
                 "payment_date": "Payment date"
             },
