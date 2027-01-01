@@ -10,7 +10,6 @@
   <a href="#inicio-rapido">Início Rápido</a> •
   <a href="#configuracao">Configuração</a> •
   <a href="#funcionalidades">Funcionalidades</a> •
-  <a href="#estrutura-do-projeto">Estrutura</a>
 </p>
 
 <p align="center">
@@ -21,7 +20,7 @@ Projeto para simplificar o acompanhamento de status de encomendas internacionais
 
 <h2 id="motivacao">Motivação</h2>
 
-Este projeto nasceu para facilitar meu acompanhamento de encomendas em diferentes proxies e lojas internacionais sem que eu precisasse ativamente me recordar do que comprei em cada lugar.
+Este projeto nasceu para facilitar meu monitoramento de encomendas em diferentes 'proxies' e lojas internacionais sem que eu precise, ativamente, recordar-me do que obtive em cada lugar e qual o status do(s) mesmo(s).
 
 ---
 
@@ -65,22 +64,23 @@ Existem dois arquivos que são configuráveis no projeto.
 
 ```json
 {
-    "LOCALE": {
-        "COUNTRY": "Brasil",         /* Country whose currency amounts are converted to. Allowed values: see src/infra/enum/country_currency.py */
-        "LANGUAGE": "pt_br",         /* Language used in the generated spreadsheet. Allowed values: see src/infra/enum/language.py */
+    "LOCALE": {   
+        "LANGUAGE": "pt_br",        /* Language used in the generated spreadsheet. Allowed values: see src/infra/enum/language.py */
         "DATE": {
-            "FORMAT": "dd/mm/yyyy",  /* Date components may be in any order, but must use the same separator defined in SEPARATOR below */
-            "SEPARATOR": "/"         /* Must match the separator used in FORMAT above */
+            "FORMAT": "dd/mm/yyyy", /* Date components may be in any order, but must use the same separator defined in SEPARATOR below */
+            "SEPARATOR": "/"        /* Must match the separator used in FORMAT above */
         }
     },
     "OUTPUT": {
-        "COMPILATION": "FULL", /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
-        "MODES": {
-            "SPREADSHEET": true, /* 'xlsx' archive returned on the output folder */
-            "OBSIDIAN": false    /* Obsidian folder returned on the output folder */
+        "SPREADSHEET": {
+            "GENERATE": true, /* 'xlsx' archive returned on the output folder */
+            "MODE": "FULL"    /* Tabs generated in the spreadsheet. Allowed values: see src/infra/enum/compilation.py */
         },
+        "OBSIDIAN": {
+            "GENERATE": true  /* '.md'/'.canvas' archive returned on the output folder */
+        }
     },
-    "DATABASE": "local"              /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
+    "DATABASE": "local" /* OPTIONAL. Cache used by the system. Allowed values: see src/infra/enum/exchange_rate_method.py */
 }
 ```
 
@@ -96,46 +96,52 @@ Existem dois arquivos que são configuráveis no projeto.
 
 ```json
 {
-    "CAIXAS": {
-        "Nome_da_caixa": {
-            "PRODUTOS": ["XXX001"],
-            "FRETE": {
-                "Data_Limite_Pagamento": "DD/MM/YYYY",
-                "Pais_Local": "Pais",
-                "Data_do_Frete": "DD/MM/YYYY",
-                "PAGAMENTO": {
-                    "Metodo_Pagamento": "Metodo de pagamento",
-                    "Preco": "Valor",
-                    "Taxa": "Taxa"
+    "BOXS": {
+        "box_code": { /* Insert the box code here */
+            "PRODUCTS": ["CODE001"],
+            "SHIP": {
+                "shipmment_country":  "Country",
+                "shipmment_date":     "DD/MM/YYYY",
+                "limit_payment_date": "DD/MM/YYYY",
+                "purchase_currency":  "Currency",   /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "origin_currency":    "Currency",   /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "PAYMENT": {
+                    "payment_method": "Payment Method",
+                    "price":          "Price",
+                    "tax":            "Tax"
                 }
             },
-            "IMPOSTO": {
-                "Data_Limite_Pagamento": "DD/MM/YYYY",
-                "Data_do_Imposto": "DD/MM/YYYY",
-                "Preco_Imposto": "Valor"
-            },
-            "ENTREGA": {
-                "Data_da_Entrega": "DD/MM/YYYY"
+            "TAX": {
+                "currency":           "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "limit_payment_date": "DD/MM/YYYY",
+                "tax_date":           "DD/MM/YYYY",
+                "tax_payment":        "Tax"
             }
         }
     },
-    "PRODUTOS": {   
-        "XXX001": {
-            "Nome_Figure": "Nome da figure",
-            "MFC_Link": "https://myfigurecollection.net/item/3054167",
-            "Marca": "Marca da figure",
-            "Linha": "Linha da Figure",
-            "Escala": "Escala da figure",
+    "PRODUCTS": {   
+        "CODE001": {
+            "name":  "Name",
+            "link":  "Link",
+            "brand": "Brand",
+            "line":  "Line",
+            "scale": "Scale",
 
-            "COMPRA": {
-                "Local_da_Compra": "Local da compra - Proxy",
-                "Pais_Local": "Pais que o item foi comprado",
-                "PAGAMENTO": {
-                    "Metodo_Pagamento": "Metodo de pagamento",
-                    "Preco": "Valor",
-                    "Taxa": "Taxa"
+            "PURCHASE": {
+                "purchase_country":  "Country",
+                "purchase_place":    "Purchase place",
+                "purchase_currency": "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "origin_currency":   "Currency", /* You can find the allowed currencys on the file: 'src.infra.enum.country_currency.py' */
+                "PAYMENT": {
+                    "payment_method": "Payment Method",
+                    "price":          "Price",
+                    "tax":            "Tax",
+                    "local_ship":     "1"
                 },
-                "Data_do_Pagamento": "DD/MM/YYYY"
+                "payment_date": "Payment date"
+            },
+            "INVOICE": {
+                "price": "Price"
             }
         }
     }
@@ -146,24 +152,53 @@ Existem dois arquivos que são configuráveis no projeto.
 
 <h2 id="funcionalidades">Funcionalidades</h2>
 
-- **Controle por etapas**: Criação de diversos modelos de dados baseado no fluxo de uma encomenda;
-- **Exportação de Excel**: Geração de um Excel com base no tipo de compilação escolhida pelo usuário;
-- **Tipos de compilação**: Usuário pode escolher quais abas serão geradas no Excel conforme o seu interesse;
-- **Mais de uma língua**: O sistema fornece a geração do Excel com colunas em diferentes linguagens;
-- **Conversão de moeda**: É feito a conversão de moedas com base nos dados fornecidos pela Frankfurter API;
+<details>
+<summary><b>Controle completo e simplificado de encomendas</b>: acompanhamento centralizado entre as diferentes etapas</summary>
+<br>
 
-<h2 id="estrutura-do-projeto">Estrutura</h2>
+Cada encomenda recebe um status padronizado em cada etapa do sistema (compra, importação, taxação e entrega), construído sobre regras simples e transparentes.
 
-O projeto está dividido em módulos:
+</details>
 
-- **Product**          → Responsável pela construção dos dados do produto;
-- **Purchase**         → Responsável pela construção dos dados de compra;
-- **Box**              → Responsável pela construção dos dados de encomendas;
-- **Ship**             → Responsável pela construção dos dados do envio;
-- **Tax**              → Responsável pela construção dos dados de taxas;
-- **Delivery**         → Responsável pela construção dos dados de entrega;
-- **Summary**          → Responsável pelo resumo do status da encomenda com base nos dados fornecidos;
-- **Compilation Data** → Responsável pela compilação dos dados gerais em blocos de objetos;
+<details>
+<summary><b>Exportação de Excel</b>: geração de um arquivo <code>.xlsx</code> com os dados processados</summary>
+<br>
+
+![Exemplo da planilha gerada](read-me/excel.png)
+
+</details>
+
+<details>
+<summary><b>Exportação de Obsidian</b>: geração de arquivos <code>.md</code> e <code>.canvas</code> que detalham os cálculos do sistema</summary>
+<br>
+
+![Exemplo do canvas gerado](read-me/obsidian.png)
+
+</details>
+
+<details>
+<summary><b>Suporte a diferentes línguas e datas</b>: personalização pelo <code>configuration.json</code></summary>
+<br>
+
+```json
+"LOCALE": {
+    "LANGUAGE": "pt_br",
+    "DATE": {
+        "FORMAT": "dd/mm/yyyy",
+        "SEPARATOR": "/"
+    }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Suporte à conversão de moedas</b>: cotações obtidas automaticamente</summary>
+<br>
+
+A conversão usa os dados fornecidos pela [Frankfurter API](https://frankfurter.dev/).
+
+</details>
 
 ## Contribuição
 
