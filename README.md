@@ -84,11 +84,10 @@ Existem dois arquivos que são configuráveis no projeto.
 }
 ```
 
-- **COUNTRY**: País de origem. Valores disponíveis: `src/infra/enum/country_currency.py`;
 - **LANGUAGE**: A língua utilizada no Excel. Valores disponíveis em: `src/infra/enum/language.py`;
 - **FORMAT**: Formato que as datas do projeto devem respeitar. O separador definido em `separator` deve ser o mesmo usado aqui;
 - **SEPARATOR**: Separador utilizado para dar `split()` nas datas;
-- **COMPILATION**: Abas geradas no Excel — `simple` (abas individuais por etapa), `complete` (aba com dados de todas as etapas), `full` (ambas anteriores combinadas);
+- **MODE**: Abas geradas no Excel — `simple` (abas individuais por etapa), `complete` (aba com dados de todas as etapas), `full` (ambas anteriores combinadas);
 - SPREADSHEET & OBSIDIAN: Arquivo de 'output' retornado no processamento dos dados; 
 - **DATABASE**: (Opcional) Cache usado pelo sistema. Valores disponíveis em: `src/infra/enum/exchange_rate_method.py`;
 
